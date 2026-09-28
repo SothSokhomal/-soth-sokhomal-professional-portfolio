@@ -68,7 +68,7 @@ export const ProcessSection: React.FC = () => {
         
         {/* Section Header */}
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3 border border-indigo-500/20">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none-none bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3 border border-indigo-500/20">
             <Workflow className="w-3.5 h-3.5" />
             <span>Product & Engineering Methodology</span>
           </div>
@@ -78,30 +78,30 @@ export const ProcessSection: React.FC = () => {
         </div>
 
         {/* Process Flow Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
           {steps.map((item, index) => (
             <div
               key={index}
-              className="glass-panel p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-200 flex flex-col justify-between group"
+              className="glass-panel p-6 rounded-none-none border border-slate-200/90 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 flex flex-col justify-between group"
             >
               <div>
                 {/* Icon, Step Number & Phase Pill */}
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-surface-elevated border border-slate-200/80 dark:border-white/10 group-hover:scale-105 transition-transform">
+                    <div className="p-2.5 rounded-none-none bg-slate-100 dark:bg-surface-elevated border border-slate-200/80 dark:border-white/10 group-">
                       {item.icon}
                     </div>
-                    <span className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300 px-2 py-1 rounded-lg bg-slate-100 dark:bg-surface-elevated border border-slate-200/80 dark:border-white/10 shadow-2xs">
+                    <span className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300 px-2 py-1 rounded-none-none bg-slate-100 dark:bg-surface-elevated border border-slate-200/80 dark:border-white/10">
                       {item.step}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 px-2.5 py-1 rounded-lg bg-slate-100/90 dark:bg-surface border border-slate-200/60 dark:border-white/5">
+                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 px-2.5 py-1 rounded-none-none bg-slate-100/90 dark:bg-surface border border-slate-200/60 dark:border-white/5">
                     {item.phase}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400">
                   {item.title}
                 </h3>
 
@@ -120,7 +120,7 @@ export const ProcessSection: React.FC = () => {
                   {item.deliverables.map((del, dIdx) => (
                     <span
                       key={dIdx}
-                      className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100/80 dark:bg-surface text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-white/5"
+                      className="text-[10px] px-2 py-0.5 rounded-none-none bg-slate-100/80 dark:bg-surface text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-white/5"
                     >
                       {del}
                     </span>

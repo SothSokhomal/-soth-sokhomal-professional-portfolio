@@ -62,7 +62,7 @@ export const AboutSection: React.FC = () => {
         
         {/* Section Header Badge */}
         <div className="flex items-center gap-2 mb-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold uppercase tracking-wider border border-blue-500/20">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none-none bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold uppercase tracking-wider border border-blue-500/20">
             <GraduationCap className="w-3.5 h-3.5" />
             <span>Profile & Core Disciplines</span>
           </div>
@@ -91,11 +91,11 @@ export const AboutSection: React.FC = () => {
 
             {/* Key Quick Highlights */}
             <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="p-3.5 rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 shadow-2xs">
+              <div className="p-3.5 rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10">
                 <div className="text-2xl font-extrabold text-blue-600 dark:text-blue-400">CamTech</div>
                 <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Software Engineering (75% Scholarship)</div>
               </div>
-              <div className="p-3.5 rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 shadow-2xs">
+              <div className="p-3.5 rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10">
                 <div className="text-2xl font-extrabold text-amber-500 dark:text-amber-400">Scrum Master</div>
                 <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Certified Agile Coach (London, UK)</div>
               </div>
@@ -106,10 +106,10 @@ export const AboutSection: React.FC = () => {
               <a
                 href="#experience"
                 id="about-more-journey-btn"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200 bg-white dark:bg-surface-elevated hover:bg-slate-50 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10 rounded-xl transition-all shadow-2xs group"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200 bg-[#fafafa] dark:bg-surface-elevated hover:bg-slate-50 dark:hover:bg-[#fafafa]/10 border border-slate-200/80 dark:border-white/10 rounded-none-none group"
               >
                 <span>Explore My Education & Experience</span>
-                <ArrowRight className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 group-hover:translate-x-1" />
               </a>
             </div>
           </div>
@@ -119,19 +119,19 @@ export const AboutSection: React.FC = () => {
             {focusAreas.map((area, index) => (
               <div
                 key={index}
-                className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all duration-200 flex flex-col justify-between group"
+                className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 hover:border-blue-500/40 dark:hover:border-blue-500/40 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="p-2 rounded-xl bg-slate-100 dark:bg-surface-elevated border border-slate-200/80 dark:border-white/10 group-hover:scale-105 transition-transform">
+                    <div className="p-2 rounded-none-none bg-slate-100 dark:bg-surface-elevated border border-slate-200/80 dark:border-white/10 group-">
                       {area.icon}
                     </div>
-                    <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-surface text-slate-600 dark:text-slate-400 border border-slate-200/60 dark:border-white/5">
+                    <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-none bg-slate-100 dark:bg-surface text-slate-600 dark:text-slate-400 border border-slate-200/60 dark:border-white/5">
                       {area.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight mb-1.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight mb-1.5 group-hover:text-blue-600 dark:group-hover:text-blue-400">
                     {area.title}
                   </h3>
 

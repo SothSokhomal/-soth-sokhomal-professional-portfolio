@@ -106,7 +106,7 @@ export const ExperienceSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3 border border-emerald-500/20">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3 border border-emerald-500/20">
               <Award className="w-3.5 h-3.5" />
               <span>Track Record & Leadership</span>
             </div>
@@ -124,7 +124,7 @@ export const ExperienceSection: React.FC = () => {
               onClick={handleDownloadCV}
               id="resume-download-cv-btn"
               disabled={isDownloading}
-              className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-sm shadow-blue-600/20 transition-all duration-200 active:scale-95 cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-none-none active:scale-95 cursor-pointer"
             >
               {isDownloading ? (
                 <Check className="w-4 h-4 text-white" />
@@ -142,16 +142,16 @@ export const ExperienceSection: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-xl transition-all duration-200 shrink-0 cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-none-none   shrink-0 cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-blue-600 text-white font-semibold shadow-sm shadow-blue-600/30'
-                  : 'bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-slate-200/80 dark:border-white/5 shadow-2xs'
+                  ? 'bg-blue-600 text-white font-semibold  '
+                  : 'bg-[#fafafa] dark:bg-surface hover:bg-slate-50 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-slate-200/80 dark:border-white/5 '
               }`}
             >
               {tab.icon}
               <span>{tab.label}</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                activeTab === tab.id ? 'bg-blue-800 text-white' : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400'
+              <span className={`text-[10px] px-1.5 py-0.2 rounded-none-full font-mono ${
+                activeTab === tab.id ? 'bg-blue-800 text-white' : 'bg-slate-100 dark:bg-[#fafafa]/10 text-slate-600 dark:text-slate-400'
               }`}>
                 {tab.count}
               </span>
@@ -168,16 +168,16 @@ export const ExperienceSection: React.FC = () => {
               {displayLeadership.map((item, index) => (
                 <div key={item.id || index} className="relative group">
                   {/* Timeline Node Marker */}
-                  <div className="absolute -left-[25px] sm:-left-[41px] top-2 w-6 h-6 rounded-full bg-white dark:bg-[#0a0d14] border-2 border-emerald-500 flex items-center justify-center shadow-xs">
-                    <div className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 group-hover:scale-150 transition-transform" />
+                  <div className="absolute -left-[25px] sm:-left-[41px] top-2 w-6 h-6 rounded-none-full bg-[#fafafa] dark:bg-[#0a0d14] border-2 border-emerald-500 flex items-center justify-center">
+                    <div className="w-2 h-2 rounded-none-full bg-emerald-500 dark:bg-emerald-400 group-" />
                   </div>
 
-                  <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 group-hover:border-slate-300 dark:group-hover:border-white/20 transition-all">
+                  <div className="glass-panel p-5 sm:p-6 rounded-none-none border border-slate-200/90 dark:border-white/10 group-hover:border-slate-300 dark:group-hover:border-white/20">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1.5">
                       <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                         {item.title}
                       </h3>
-                      <span className="flex items-center gap-1 text-xs font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-md border border-emerald-500/20 self-start sm:self-auto font-medium">
+                      <span className="flex items-center gap-1 text-xs font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-none-none border border-emerald-500/20 self-start sm:self-auto font-medium">
                         <Calendar className="w-3.5 h-3.5" />
                         {item.period}
                       </span>
@@ -200,7 +200,7 @@ export const ExperienceSection: React.FC = () => {
                           href={item.fileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 transition-all flex items-center gap-1.5"
+                          className="text-xs font-semibold px-3 py-1.5 rounded-none-none bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5"
                         >
                           <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                           <span>View Certificate / PDF Attachment</span>
@@ -218,16 +218,16 @@ export const ExperienceSection: React.FC = () => {
             <div className="relative pl-4 sm:pl-8 border-l border-slate-200 dark:border-white/10 space-y-6">
               {displayEducation.map((item, index) => (
                 <div key={item.id || index} className="relative group">
-                  <div className="absolute -left-[25px] sm:-left-[41px] top-2 w-6 h-6 rounded-full bg-white dark:bg-[#0a0d14] border-2 border-blue-500 flex items-center justify-center shadow-xs">
-                    <div className="w-2 h-2 rounded-full bg-blue-500 dark:bg-blue-400 group-hover:scale-150 transition-transform" />
+                  <div className="absolute -left-[25px] sm:-left-[41px] top-2 w-6 h-6 rounded-none-full bg-[#fafafa] dark:bg-[#0a0d14] border-2 border-blue-500 flex items-center justify-center">
+                    <div className="w-2 h-2 rounded-none-full bg-blue-500 dark:bg-blue-400 group-" />
                   </div>
 
-                  <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 group-hover:border-slate-300 dark:group-hover:border-white/20 transition-all">
+                  <div className="glass-panel p-5 sm:p-6 rounded-none-none border border-slate-200/90 dark:border-white/10 group-hover:border-slate-300 dark:group-hover:border-white/20">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1.5">
                       <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                         {item.organization || (item as any).school}
                       </h3>
-                      <span className="flex items-center gap-1 text-xs font-mono text-blue-600 dark:text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-md border border-blue-500/20 self-start sm:self-auto font-medium">
+                      <span className="flex items-center gap-1 text-xs font-mono text-blue-600 dark:text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-none-none border border-blue-500/20 self-start sm:self-auto font-medium">
                         <Calendar className="w-3.5 h-3.5" />
                         {item.period}
                       </span>
@@ -256,14 +256,14 @@ export const ExperienceSection: React.FC = () => {
                 return (
                   <div
                     key={item.id || index}
-                    className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 hover:border-blue-500/40 transition-all flex flex-col justify-between"
+                    className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 hover:border-blue-500/40 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <div className="p-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400">
+                        <div className="p-2 rounded-none-none bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400">
                           <Award className="w-5 h-5" />
                         </div>
-                        <span className="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-surface px-2 py-0.5 rounded border border-slate-200/80 dark:border-white/5">
+                        <span className="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-surface px-2 py-0.5 rounded-none border border-slate-200/80 dark:border-white/5">
                           {item.date || (item as any).year}
                         </span>
                       </div>
@@ -288,7 +288,7 @@ export const ExperienceSection: React.FC = () => {
                           href={pdfUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 transition-all flex items-center gap-1.5"
+                          className="text-xs font-semibold px-3 py-1.5 rounded-none-none bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5"
                         >
                           <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                           <span>View Certificate PDF</span>
@@ -319,10 +319,10 @@ export const ExperienceSection: React.FC = () => {
               {displayScholarships.map((item, index) => (
                 <div
                   key={item.id || index}
-                  className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 hover:border-amber-500/40 transition-all flex flex-col justify-between"
+                  className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 hover:border-amber-500/40 flex flex-col justify-between"
                 >
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+                    <div className="w-10 h-10 rounded-none-none bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
@@ -350,9 +350,9 @@ export const ExperienceSection: React.FC = () => {
               {displayLanguages.map((item, index) => (
                 <div
                   key={item.id || index}
-                  className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 flex items-center gap-4"
+                  className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 flex items-center gap-4"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
+                  <div className="w-11 h-11 rounded-none-none bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
                     <Languages className="w-5 h-5" />
                   </div>
                   <div>

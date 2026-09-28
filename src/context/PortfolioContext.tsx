@@ -180,7 +180,7 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
         document.title = `${settings.name} | ${settings.title || 'Software Engineering Student & Developer'}`;
       }
 
-      // Convert image to transparent circle with professional outer shadow outline ring
+      // Convert image to transparent circle with professional outer  outline ring
       const img = new Image();
       img.crossOrigin = 'Anonymous';
       img.onload = () => {
@@ -196,7 +196,7 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
             const ringRadius = size / 2 - 5;
             const innerRadius = ringRadius - 3;
 
-            // Draw outer shadow glow
+            // Draw outer  glow
             ctx.shadowColor = 'rgba(37, 99, 235, 0.4)';
             ctx.shadowBlur = 6;
             ctx.shadowOffsetX = 0;

@@ -74,13 +74,13 @@ export const ContactSection: React.FC = () => {
   return (
     <section id="contact" className="py-20 md:py-28 relative overflow-hidden bg-slate-100/40 dark:bg-surface/20 border-t border-slate-200/80 dark:border-white/5">
       {/* Background glow */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-t from-blue-500/10 via-cyan-500/5 to-transparent blur-[120px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] /10 /5 blur-[120px] pointer-events-none rounded-none-full" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Strong Final CTA Header */}
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3 border border-blue-500/20">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none-none bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3 border border-blue-500/20">
             <Mail className="w-3.5 h-3.5" />
             <span>Let's Build Together</span>
           </div>
@@ -93,7 +93,7 @@ export const ContactSection: React.FC = () => {
           
           {/* Left Info Panel */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="glass-panel p-6 sm:p-7 rounded-2xl border border-slate-200/90 dark:border-white/10 space-y-4">
+            <div className="glass-panel p-6 sm:p-7 rounded-none-none border border-slate-200/90 dark:border-white/10 space-y-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
                 Direct Channels
               </h3>
@@ -101,9 +101,9 @@ export const ContactSection: React.FC = () => {
               <div className="space-y-2.5 text-xs sm:text-sm">
                 <a
                   href={`mailto:${settings.email}`}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-slate-100/90 dark:bg-surface-elevated hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-200/60 dark:border-white/5 transition-all text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white group"
+                  className="flex items-center gap-3 p-3 rounded-none-none bg-slate-100/90 dark:bg-surface-elevated hover:bg-slate-200/90 dark:hover:bg-[#fafafa]/10 border border-slate-200/60 dark:border-white/5 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white group"
                 >
-                  <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 group-hover:scale-105 transition-transform">
+                  <div className="p-2 rounded-none-none bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 group-">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="overflow-hidden">
@@ -114,9 +114,9 @@ export const ContactSection: React.FC = () => {
 
                 <a
                   href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-slate-100/90 dark:bg-surface-elevated hover:bg-slate-200/90 dark:hover:bg-white/10 border border-slate-200/60 dark:border-white/5 transition-all text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white group"
+                  className="flex items-center gap-3 p-3 rounded-none-none bg-slate-100/90 dark:bg-surface-elevated hover:bg-slate-200/90 dark:hover:bg-[#fafafa]/10 border border-slate-200/60 dark:border-white/5 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white group"
                 >
-                  <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 group-hover:scale-105 transition-transform">
+                  <div className="p-2 rounded-none-none bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 group-">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
@@ -125,8 +125,8 @@ export const ContactSection: React.FC = () => {
                   </div>
                 </a>
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-100/90 dark:bg-surface-elevated border border-slate-200/60 dark:border-white/5 text-slate-700 dark:text-slate-300">
-                  <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                <div className="flex items-center gap-3 p-3 rounded-none-none bg-slate-100/90 dark:bg-surface-elevated border border-slate-200/60 dark:border-white/5 text-slate-700 dark:text-slate-300">
+                  <div className="p-2 rounded-none-none bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
@@ -146,7 +146,7 @@ export const ContactSection: React.FC = () => {
                     href={settings.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-lg bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/10 transition-colors shadow-2xs"
+                    className="p-2.5 rounded-none-none bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/10"
                     title="GitHub"
                     aria-label="GitHub Profile"
                   >
@@ -156,7 +156,7 @@ export const ContactSection: React.FC = () => {
                     href={settings.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-lg bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/10 transition-colors shadow-2xs"
+                    className="p-2.5 rounded-none-none bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/10"
                     title="LinkedIn"
                     aria-label="LinkedIn Profile"
                   >
@@ -166,7 +166,7 @@ export const ContactSection: React.FC = () => {
                     href={settings.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-lg bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/10 transition-colors shadow-2xs"
+                    className="p-2.5 rounded-none-none bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/10"
                     title="Instagram"
                     aria-label="Instagram Profile"
                   >
@@ -176,7 +176,7 @@ export const ContactSection: React.FC = () => {
                     href={settings.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-lg bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/10 transition-colors shadow-2xs"
+                    className="p-2.5 rounded-none-none bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/10"
                     title="Facebook"
                     aria-label="Facebook Profile"
                   >
@@ -189,11 +189,11 @@ export const ContactSection: React.FC = () => {
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <div className="glass-panel p-6 sm:p-7 rounded-2xl border border-slate-200/90 dark:border-white/10">
+            <div className="glass-panel p-6 sm:p-7 rounded-none-none border border-slate-200/90 dark:border-white/10">
               
               {isSuccess ? (
-                <div className="text-center py-8 space-y-3 animate-in fade-in">
-                  <div className="w-12 h-12 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
+                <div className="text-center py-8 space-y-3 fade-in">
+                  <div className="w-12 h-12 bg-emerald-500/10 border border-emerald-500/30 rounded-none-none flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white">Message Sent</h3>
@@ -202,7 +202,7 @@ export const ContactSection: React.FC = () => {
                   </p>
                   <button
                     onClick={() => setIsSuccess(false)}
-                    className="mt-3 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-all shadow-sm cursor-pointer"
+                    className="mt-3 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-none-none cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -243,7 +243,7 @@ export const ContactSection: React.FC = () => {
                         placeholder="Your full name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-white dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none transition-colors shadow-2xs"
+                        className="w-full bg-[#fafafa] dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-none-none px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
                       />
                     </div>
 
@@ -259,7 +259,7 @@ export const ContactSection: React.FC = () => {
                         placeholder="you@company.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-white dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none transition-colors shadow-2xs"
+                        className="w-full bg-[#fafafa] dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-none-none px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -279,7 +279,7 @@ export const ContactSection: React.FC = () => {
                         placeholder="@username or phone"
                         value={formData.telegram}
                         onChange={(e) => setFormData({ ...formData, telegram: e.target.value })}
-                        className="w-full bg-white dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none transition-colors shadow-2xs"
+                        className="w-full bg-[#fafafa] dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-none-none px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
                       />
                     </div>
 
@@ -295,7 +295,7 @@ export const ContactSection: React.FC = () => {
                         placeholder="e.g. Software Developer Opportunity or Collaboration"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full bg-white dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none transition-colors shadow-2xs"
+                        className="w-full bg-[#fafafa] dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-none-none px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -312,7 +312,7 @@ export const ContactSection: React.FC = () => {
                       placeholder="Share project scope, opportunity details, or questions..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-white dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-xl p-3.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none transition-colors custom-scrollbar shadow-2xs"
+                      className="w-full bg-[#fafafa] dark:bg-surface-elevated/90 border border-slate-200 dark:border-white/10 focus:border-blue-500 rounded-none-none p-3.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none custom-scrollbar"
                     />
                   </div>
 
@@ -321,11 +321,11 @@ export const ContactSection: React.FC = () => {
                     type="submit"
                     disabled={isSubmitting}
                     id="contact-submit-btn"
-                    className="w-full flex items-center justify-center gap-2 py-3 px-5 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-70 rounded-xl shadow-md shadow-blue-600/20 transition-all duration-200 cursor-pointer active:scale-95"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-5 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-70 rounded-none-none cursor-pointer active:scale-95"
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <Loader2 className="w-4 h-4" />
                         <span>Transmitting...</span>
                       </>
                     ) : (

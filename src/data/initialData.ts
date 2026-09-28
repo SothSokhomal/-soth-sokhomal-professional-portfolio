@@ -165,7 +165,7 @@ export const initialProjectsData: ProjectData[] = [
     title: "Face Recognition Pipeline",
     category: "Computer Vision",
     technologies: ["Python", "OpenCV", "Haar Cascade", "Computer Vision"],
-    description: "An end-to-end computer vision program integrated with real-time webcams to detect individual faces, compute bounding coordinates, and verify identity labels.",
+    description: "An end- computer vision program integrated with real-time webcams to detect individual faces, compute bounding coordinates, and verify identity labels.",
     problem: "Real-time video frame parsing is intensive and often causes performance stutters or delayed recognition loops.",
     features: [
       "Real-time webcam stream input processing",

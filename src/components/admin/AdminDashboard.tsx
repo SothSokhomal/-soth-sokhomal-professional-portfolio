@@ -388,25 +388,25 @@ export const AdminDashboard: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07090f] text-slate-900 dark:text-white flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#07090f] text-slate-900 dark:text-white flex flex-col font-sans">
       
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#0e1320]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between transition-colors duration-200">
+      <header className="sticky top-0 z-40 bg-[#fafafa]/90 dark:bg-[#0e1320]/90 border-b border-slate-200/80 dark:border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setActiveView('portfolio')}
-            className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated px-3 py-1.5 rounded-lg border border-slate-200/80 dark:border-white/5 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated px-3 py-1.5 rounded-none-none border border-slate-200/80 dark:border-white/5 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Live Portfolio</span>
           </button>
 
-          <div className="h-4 w-[1px] bg-slate-200 dark:bg-white/10 hidden sm:block" />
+          <div className="h-4 w-[1px] bg-slate-200 dark:bg-[#fafafa]/10 hidden sm:block" />
 
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-none-full bg-emerald-500" />
             <span className="text-xs font-bold text-slate-900 dark:text-white tracking-tight">Portfolio Admin Center</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono hidden md:inline-block border border-blue-500/20">
+            <span className="text-[10px] px-1.5 py-0.5 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono hidden md:inline-block border border-blue-500/20">
               MongoDB + Prisma
             </span>
           </div>
@@ -417,7 +417,7 @@ export const AdminDashboard: React.FC = () => {
 
           <button
             onClick={refreshData}
-            className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated rounded-lg border border-slate-200/80 dark:border-white/5 transition-all cursor-pointer"
+            className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated rounded-none-none border border-slate-200/80 dark:border-white/5 cursor-pointer"
             title="Refresh Data"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -425,7 +425,7 @@ export const AdminDashboard: React.FC = () => {
 
           <button
             onClick={handleOpenNewAchievement}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-lg transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-none-none cursor-pointer"
           >
             <Award className="w-3.5 h-3.5" />
             <span>Add Certificate</span>
@@ -433,7 +433,7 @@ export const AdminDashboard: React.FC = () => {
 
           <button
             onClick={handleOpenNewProject}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-sm shadow-blue-500/30 transition-all cursor-pointer active:scale-95"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-none-none cursor-pointer active:scale-95"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Project</span>
@@ -441,7 +441,7 @@ export const AdminDashboard: React.FC = () => {
 
           <button
             onClick={logoutAdmin}
-            className="p-2 text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 bg-slate-100 dark:bg-surface hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg border border-slate-200/80 dark:border-white/5 transition-all cursor-pointer"
+            className="p-2 text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 bg-slate-100 dark:bg-surface hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-none-none border border-slate-200/80 dark:border-white/5 cursor-pointer"
             title="Logout"
           >
             <LogOut className="w-3.5 h-3.5" />
@@ -452,13 +452,13 @@ export const AdminDashboard: React.FC = () => {
       {/* Main Body */}
       <div className="flex-1 flex flex-col md:flex-row">
         {/* Sidebar Nav */}
-        <aside className="w-full md:w-64 bg-white dark:bg-[#0c101c] border-b md:border-b-0 md:border-r border-slate-200/80 dark:border-white/10 p-4 shrink-0">
+        <aside className="w-full md:w-64 bg-[#fafafa] dark:bg-[#0c101c] border-b md:border-b-0 md:border-r border-slate-200/80 dark:border-white/10 p-4 shrink-0">
           <nav className="flex md:flex-col gap-1 overflow-x-auto md:overflow-x-visible no-scrollbar">
             <button
               onClick={() => setActiveTab('overview')}
-              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-none-none text-xs font-semibold  shrink-0 cursor-pointer ${
                 activeTab === 'overview'
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/30'
+                  ? 'bg-blue-600 text-white  '
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-surface-elevated hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -468,9 +468,9 @@ export const AdminDashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('projects')}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-none-none text-xs font-semibold  shrink-0 cursor-pointer ${
                 activeTab === 'projects'
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/30'
+                  ? 'bg-blue-600 text-white  '
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-surface-elevated hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -482,9 +482,9 @@ export const AdminDashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('achievements')}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-none-none text-xs font-semibold  shrink-0 cursor-pointer ${
                 activeTab === 'achievements'
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/30'
+                  ? 'bg-blue-600 text-white  '
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-surface-elevated hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -496,9 +496,9 @@ export const AdminDashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('experiences')}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-none-none text-xs font-semibold  shrink-0 cursor-pointer ${
                 activeTab === 'experiences'
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/30'
+                  ? 'bg-blue-600 text-white  '
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-surface-elevated hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -510,9 +510,9 @@ export const AdminDashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('tech')}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-none-none text-xs font-semibold  shrink-0 cursor-pointer ${
                 activeTab === 'tech'
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/30'
+                  ? 'bg-blue-600 text-white  '
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-surface-elevated hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -524,9 +524,9 @@ export const AdminDashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('messages')}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-none-none text-xs font-semibold  shrink-0 cursor-pointer ${
                 activeTab === 'messages'
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/30'
+                  ? 'bg-blue-600 text-white  '
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-surface-elevated hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -535,7 +535,7 @@ export const AdminDashboard: React.FC = () => {
                 <span>Inquiries</span>
               </div>
               {messages.filter((m) => !m.isRead).length > 0 && (
-                <span className="w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="w-5 h-5 rounded-none-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">
                   {messages.filter((m) => !m.isRead).length}
                 </span>
               )}
@@ -543,9 +543,9 @@ export const AdminDashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('settings')}
-              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-none-none text-xs font-semibold  shrink-0 cursor-pointer ${
                 activeTab === 'settings'
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/30'
+                  ? 'bg-blue-600 text-white  '
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-surface-elevated hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -562,42 +562,42 @@ export const AdminDashboard: React.FC = () => {
           {activeTab === 'overview' && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 flex items-center justify-between">
+                <div className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 flex items-center justify-between">
                   <div>
                     <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Projects</span>
                     <h3 className="text-2xl font-black text-slate-900 dark:text-white">{projects.length}</h3>
                   </div>
-                  <div className="p-3 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-xl">
+                  <div className="p-3 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-none-none">
                     <FolderGit2 className="w-6 h-6" />
                   </div>
                 </div>
 
-                <div className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 flex items-center justify-between">
+                <div className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 flex items-center justify-between">
                   <div>
                     <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Certificates & Honors</span>
                     <h3 className="text-2xl font-black text-slate-900 dark:text-white">{achievements.length}</h3>
                   </div>
-                  <div className="p-3 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl">
+                  <div className="p-3 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-none-none">
                     <Award className="w-6 h-6" />
                   </div>
                 </div>
 
-                <div className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 flex items-center justify-between">
+                <div className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 flex items-center justify-between">
                   <div>
                     <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Inquiries</span>
                     <h3 className="text-2xl font-black text-slate-900 dark:text-white">{messages.length}</h3>
                   </div>
-                  <div className="p-3 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-xl">
+                  <div className="p-3 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-none-none">
                     <Mail className="w-6 h-6" />
                   </div>
                 </div>
 
-                <div className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 flex items-center justify-between">
+                <div className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 flex items-center justify-between">
                   <div>
                     <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Views</span>
                     <h3 className="text-2xl font-black text-slate-900 dark:text-white">{stats?.totalViews || 1250}</h3>
                   </div>
-                  <div className="p-3 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-xl">
+                  <div className="p-3 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-none-none">
                     <Eye className="w-6 h-6" />
                   </div>
                 </div>
@@ -605,7 +605,7 @@ export const AdminDashboard: React.FC = () => {
 
               {/* Quick Actions & Recent Messages */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 glass-panel p-6 rounded-2xl border border-slate-200/90 dark:border-white/10">
+                <div className="lg:col-span-2 glass-panel p-6 rounded-none-none border border-slate-200/90 dark:border-white/10">
                   <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
                     <Mail className="w-4 h-4 text-blue-500" />
                     <span>Recent Messages ({messages.length})</span>
@@ -619,7 +619,7 @@ export const AdminDashboard: React.FC = () => {
                         <div
                           key={msg.id}
                           onClick={() => { setSelectedMessage(msg); markMessageRead(msg.id); }}
-                          className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                          className={`p-3.5 rounded-none-none border cursor-pointer  ${
                             !msg.isRead
                               ? 'bg-blue-500/10 border-blue-500/30 text-slate-900 dark:text-white'
                               : 'bg-slate-100/60 dark:bg-surface/50 border-slate-200/80 dark:border-white/5 text-slate-600 dark:text-slate-400 hover:bg-slate-200/60'
@@ -636,7 +636,7 @@ export const AdminDashboard: React.FC = () => {
                   )}
                 </div>
 
-                <div className="glass-panel p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 space-y-4">
+                <div className="glass-panel p-6 rounded-none-none border border-slate-200/90 dark:border-white/10 space-y-4">
                   <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-emerald-500" />
                     <span>Quick CRUD Actions</span>
@@ -644,7 +644,7 @@ export const AdminDashboard: React.FC = () => {
 
                   <button
                     onClick={handleOpenNewAchievement}
-                    className="w-full flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold transition-all"
+                    className="w-full flex items-center justify-between p-3 rounded-none-none bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold"
                   >
                     <span className="flex items-center gap-2">
                       <Award className="w-4 h-4" />
@@ -655,7 +655,7 @@ export const AdminDashboard: React.FC = () => {
 
                   <button
                     onClick={handleOpenNewProject}
-                    className="w-full flex items-center justify-between p-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-600 dark:text-blue-400 text-xs font-semibold transition-all"
+                    className="w-full flex items-center justify-between p-3 rounded-none-none bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-600 dark:text-blue-400 text-xs font-semibold"
                   >
                     <span className="flex items-center gap-2">
                       <FolderGit2 className="w-4 h-4" />
@@ -666,7 +666,7 @@ export const AdminDashboard: React.FC = () => {
 
                   <button
                     onClick={handleOpenNewExperience}
-                    className="w-full flex items-center justify-between p-3 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-600 dark:text-purple-400 text-xs font-semibold transition-all"
+                    className="w-full flex items-center justify-between p-3 rounded-none-none bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-600 dark:text-purple-400 text-xs font-semibold"
                   >
                     <span className="flex items-center gap-2">
                       <Briefcase className="w-4 h-4" />
@@ -678,7 +678,7 @@ export const AdminDashboard: React.FC = () => {
                   <button
                     onClick={handleTestNotifications}
                     disabled={isTestingNotifications}
-                    className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-all cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 p-3 rounded-none-none bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{isTestingNotifications ? 'Testing Gateways...' : 'Test Telegram / Email Gateways'}</span>
@@ -701,7 +701,7 @@ export const AdminDashboard: React.FC = () => {
 
                 <button
                   onClick={handleOpenNewAchievement}
-                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-sm shadow-emerald-600/30 transition-all cursor-pointer self-start sm:self-auto"
+                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-none-none cursor-pointer self-start sm:self-auto"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Achievement / PDF</span>
@@ -712,11 +712,11 @@ export const AdminDashboard: React.FC = () => {
                 {achievements.map((item) => (
                   <div
                     key={item.id}
-                    className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 flex flex-col justify-between"
+                    className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                        <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                           {item.type}
                         </span>
                         <span className="text-xs font-mono text-slate-400">{item.date}</span>
@@ -758,13 +758,13 @@ export const AdminDashboard: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <button
                           onClick={() => handleOpenEditAchievement(item)}
-                          className="p-1.5 text-slate-400 hover:text-blue-500 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                          className="p-1.5 text-slate-400 hover:text-blue-500 rounded-none-none hover:bg-slate-100 dark:hover:bg-slate-800"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDeleteAchievement(item.id!, item.title)}
-                          className="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                          className="p-1.5 text-slate-400 hover:text-rose-500 rounded-none-none hover:bg-slate-100 dark:hover:bg-slate-800"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -789,7 +789,7 @@ export const AdminDashboard: React.FC = () => {
 
                 <button
                   onClick={handleOpenNewExperience}
-                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-500 rounded-xl shadow-sm shadow-purple-600/30 transition-all cursor-pointer self-start sm:self-auto"
+                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-500 rounded-none-none cursor-pointer self-start sm:self-auto"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Experience</span>
@@ -800,11 +800,11 @@ export const AdminDashboard: React.FC = () => {
                 {experiences.map((exp) => (
                   <div
                     key={exp.id}
-                    className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 flex flex-col sm:flex-row justify-between gap-4"
+                    className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 flex flex-col sm:flex-row justify-between gap-4"
                   >
                     <div className="space-y-1 max-w-3xl">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                        <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-none bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
                           {exp.type}
                         </span>
                         <span className="text-xs font-mono text-slate-400">{exp.period}</span>
@@ -822,13 +822,13 @@ export const AdminDashboard: React.FC = () => {
                     <div className="flex items-center gap-2 self-end sm:self-center">
                       <button
                         onClick={() => handleOpenEditExperience(exp)}
-                        className="p-2 text-slate-400 hover:text-blue-500 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="p-2 text-slate-400 hover:text-blue-500 rounded-none-none hover:bg-slate-100 dark:hover:bg-slate-800"
                       >
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteExperience(exp.id!, exp.title)}
-                        className="p-2 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="p-2 text-slate-400 hover:text-rose-500 rounded-none-none hover:bg-slate-100 dark:hover:bg-slate-800"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -852,7 +852,7 @@ export const AdminDashboard: React.FC = () => {
 
                 <button
                   onClick={handleOpenNewTechCategory}
-                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-500 rounded-xl shadow-sm shadow-cyan-600/30 transition-all cursor-pointer self-start sm:self-auto"
+                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-500 rounded-none-none cursor-pointer self-start sm:self-auto"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Skill Category</span>
@@ -861,19 +861,19 @@ export const AdminDashboard: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {techCategories.map((cat) => (
-                  <div key={cat.id} className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 space-y-3">
+                  <div key={cat.id} className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-base font-bold text-slate-900 dark:text-white">{cat.category}</h3>
                       <div className="flex items-center space-x-1">
                         <button
                           onClick={() => handleOpenEditTechCategory(cat)}
-                          className="p-1.5 text-slate-400 hover:text-blue-500 rounded-lg transition-colors"
+                          className="p-1.5 text-slate-400 hover:text-blue-500 rounded-none-none"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDeleteTechCategory(cat.id!, cat.category)}
-                          className="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg transition-colors"
+                          className="p-1.5 text-slate-400 hover:text-rose-500 rounded-none-none"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -882,7 +882,7 @@ export const AdminDashboard: React.FC = () => {
 
                     <div className="flex flex-wrap gap-2">
                       {cat.items.map((item, idx) => (
-                        <span key={idx} className="text-xs font-semibold px-2.5 py-1 bg-slate-100 dark:bg-surface-elevated text-slate-700 dark:text-slate-300 rounded-lg border border-slate-200/80 dark:border-white/5">
+                        <span key={idx} className="text-xs font-semibold px-2.5 py-1 bg-slate-100 dark:bg-surface-elevated text-slate-700 dark:text-slate-300 rounded-none-none border border-slate-200/80 dark:border-white/5">
                           {item}
                         </span>
                       ))}
@@ -904,13 +904,13 @@ export const AdminDashboard: React.FC = () => {
                     placeholder="Search projects by title, category, or tech..."
                     value={projectSearch}
                     onChange={(e) => setProjectSearch(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-10 pr-4 py-2 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
                 <button
                   onClick={handleOpenNewProject}
-                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-sm shadow-blue-600/30 transition-all cursor-pointer self-start sm:self-auto"
+                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-none-none cursor-pointer self-start sm:self-auto"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Create Project</span>
@@ -919,12 +919,12 @@ export const AdminDashboard: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredProjects.map((p) => (
-                  <div key={p.id} className="glass-panel rounded-2xl border border-slate-200/90 dark:border-white/10 overflow-hidden flex flex-col justify-between">
+                  <div key={p.id} className="glass-panel rounded-none-none border border-slate-200/90 dark:border-white/10 overflow-hidden flex flex-col justify-between">
                     <div>
                       <div className="h-40 relative overflow-hidden bg-slate-900">
                         <img src={p.image} alt={p.title} className="w-full h-full object-cover" />
                         {p.featured && (
-                          <span className="absolute top-2 right-2 px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold text-[10px]">
+                          <span className="absolute top-2 right-2 px-2 py-0.5 rounded-none bg-amber-500 text-slate-950 font-bold text-[10px]">
                             Featured
                           </span>
                         )}
@@ -940,10 +940,10 @@ export const AdminDashboard: React.FC = () => {
                     <div className="p-4 border-t border-slate-200/80 dark:border-white/5 flex items-center justify-between">
                       <span className="text-xs text-slate-400 font-mono">{p.views || 0} views</span>
                       <div className="flex items-center space-x-2">
-                        <button onClick={() => handleOpenEditProject(p)} className="p-1.5 text-slate-400 hover:text-blue-500 rounded-lg">
+                        <button onClick={() => handleOpenEditProject(p)} className="p-1.5 text-slate-400 hover:text-blue-500 rounded-none-none">
                           <Edit className="w-4 h-4" />
                         </button>
-                        <button onClick={() => handleDeleteProject(p.id!, p.title)} className="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg">
+                        <button onClick={() => handleDeleteProject(p.id!, p.title)} className="p-1.5 text-slate-400 hover:text-rose-500 rounded-none-none">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -964,13 +964,13 @@ export const AdminDashboard: React.FC = () => {
                   placeholder="Filter inquiries..."
                   value={messageSearch}
                   onChange={(e) => setMessageSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full pl-10 pr-4 py-2 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
               <div className="space-y-3">
                 {filteredMessages.map((msg) => (
-                  <div key={msg.id} className="glass-panel p-5 rounded-2xl border border-slate-200/90 dark:border-white/10 flex flex-col sm:flex-row justify-between gap-4">
+                  <div key={msg.id} className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 flex flex-col sm:flex-row justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-sm text-slate-900 dark:text-white">{msg.name}</span>
@@ -981,7 +981,7 @@ export const AdminDashboard: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-2 self-end sm:self-center">
-                      <button onClick={() => deleteMessage(msg.id)} className="p-2 text-slate-400 hover:text-rose-500 rounded-lg">
+                      <button onClick={() => deleteMessage(msg.id)} className="p-2 text-slate-400 hover:text-rose-500 rounded-none-none">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
@@ -1007,14 +1007,14 @@ export const AdminDashboard: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-xl shadow-md shadow-blue-600/30 transition-all cursor-pointer active:scale-95 self-start sm:self-auto"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-none-none cursor-pointer active:scale-95 self-start sm:self-auto"
                 >
                   Save Global Settings
                 </button>
               </div>
 
               {/* Asset Management Card */}
-              <div className="glass-panel p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 space-y-6">
+              <div className="glass-panel p-6 rounded-none-none border border-slate-200/90 dark:border-white/10 space-y-6">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider text-blue-500 font-mono">
                   1. Brand Asset Uploaders (Cloud Storage)
                 </h3>
@@ -1065,7 +1065,7 @@ export const AdminDashboard: React.FC = () => {
               </div>
 
               {/* Availability & Security Configuration Card */}
-              <div className="glass-panel p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 space-y-5">
+              <div className="glass-panel p-6 rounded-none-none border border-slate-200/90 dark:border-white/10 space-y-5">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider text-emerald-500 font-mono">
                   2. Work Availability Status &amp; SSL Security
                 </h3>
@@ -1079,14 +1079,14 @@ export const AdminDashboard: React.FC = () => {
                     placeholder="e.g. Available for Work, Open to Research"
                     value={settingsFormData.status || 'Available for Work'}
                     onChange={(e) => setSettingsFormData({ ...settingsFormData, status: e.target.value })}
-                    className="w-full p-2.5 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full p-2.5 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <p className="text-[11px] text-slate-500">Live availability status text synchronized with database.</p>
                 </div>
               </div>
 
               {/* Personal Information & Social Links */}
-              <div className="glass-panel p-6 rounded-2xl border border-slate-200/90 dark:border-white/10 space-y-4">
+              <div className="glass-panel p-6 rounded-none-none border border-slate-200/90 dark:border-white/10 space-y-4">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider text-purple-500 font-mono">
                   3. Personal Identity &amp; Contact Details
                 </h3>
@@ -1098,7 +1098,7 @@ export const AdminDashboard: React.FC = () => {
                       type="text"
                       value={settingsFormData.name}
                       onChange={(e) => setSettingsFormData({ ...settingsFormData, name: e.target.value })}
-                      className="w-full mt-1 p-2.5 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
+                      className="w-full mt-1 p-2.5 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1108,7 +1108,7 @@ export const AdminDashboard: React.FC = () => {
                       type="text"
                       value={settingsFormData.title}
                       onChange={(e) => setSettingsFormData({ ...settingsFormData, title: e.target.value })}
-                      className="w-full mt-1 p-2.5 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
+                      className="w-full mt-1 p-2.5 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1118,7 +1118,7 @@ export const AdminDashboard: React.FC = () => {
                       type="email"
                       value={settingsFormData.email}
                       onChange={(e) => setSettingsFormData({ ...settingsFormData, email: e.target.value })}
-                      className="w-full mt-1 p-2.5 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
+                      className="w-full mt-1 p-2.5 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1128,7 +1128,7 @@ export const AdminDashboard: React.FC = () => {
                       type="text"
                       value={settingsFormData.phone}
                       onChange={(e) => setSettingsFormData({ ...settingsFormData, phone: e.target.value })}
-                      className="w-full mt-1 p-2.5 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
+                      className="w-full mt-1 p-2.5 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1138,7 +1138,7 @@ export const AdminDashboard: React.FC = () => {
                       type="url"
                       value={settingsFormData.github}
                       onChange={(e) => setSettingsFormData({ ...settingsFormData, github: e.target.value })}
-                      className="w-full mt-1 p-2.5 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
+                      className="w-full mt-1 p-2.5 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1148,7 +1148,7 @@ export const AdminDashboard: React.FC = () => {
                       type="url"
                       value={settingsFormData.linkedin}
                       onChange={(e) => setSettingsFormData({ ...settingsFormData, linkedin: e.target.value })}
-                      className="w-full mt-1 p-2.5 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
+                      className="w-full mt-1 p-2.5 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
                     />
                   </div>
                 </div>
@@ -1159,7 +1159,7 @@ export const AdminDashboard: React.FC = () => {
                     rows={4}
                     value={settingsFormData.bio}
                     onChange={(e) => setSettingsFormData({ ...settingsFormData, bio: e.target.value })}
-                    className="w-full mt-1 p-2.5 text-xs rounded-xl bg-white dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
+                    className="w-full mt-1 p-2.5 text-xs rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -1167,7 +1167,7 @@ export const AdminDashboard: React.FC = () => {
               <div className="flex justify-end pt-2">
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-blue-600/30 transition-all cursor-pointer active:scale-95"
+                  className="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-none-none cursor-pointer active:scale-95"
                 >
                   Save Global Settings
                 </button>
@@ -1180,8 +1180,8 @@ export const AdminDashboard: React.FC = () => {
 
       {/* --- MODAL: Add/Edit Achievement & Certificate --- */}
       {isAchievementModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4 text-white shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-none-none w-full max-w-lg p-6 space-y-4 text-white">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold">
                 {editingAchievement ? 'Edit Achievement / Certificate' : 'Add New Achievement / Certificate'}
@@ -1197,7 +1197,7 @@ export const AdminDashboard: React.FC = () => {
                 <select
                   value={achievementFormData.type}
                   onChange={(e) => setAchievementFormData({ ...achievementFormData, type: e.target.value as any })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 >
                   <option value="CERTIFICATE">Certificate</option>
                   <option value="COMPETITION">Competition</option>
@@ -1214,7 +1214,7 @@ export const AdminDashboard: React.FC = () => {
                   placeholder="e.g. Scrum Master Certification"
                   value={achievementFormData.title}
                   onChange={(e) => setAchievementFormData({ ...achievementFormData, title: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 />
               </div>
 
@@ -1227,7 +1227,7 @@ export const AdminDashboard: React.FC = () => {
                     placeholder="e.g. Agile Enterprise Coach"
                     value={achievementFormData.issuer}
                     onChange={(e) => setAchievementFormData({ ...achievementFormData, issuer: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
 
@@ -1238,7 +1238,7 @@ export const AdminDashboard: React.FC = () => {
                     placeholder="e.g. Jun 2026"
                     value={achievementFormData.date}
                     onChange={(e) => setAchievementFormData({ ...achievementFormData, date: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
               </div>
@@ -1250,7 +1250,7 @@ export const AdminDashboard: React.FC = () => {
                   placeholder="e.g. 1006580"
                   value={achievementFormData.credentialId || ''}
                   onChange={(e) => setAchievementFormData({ ...achievementFormData, credentialId: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 />
               </div>
 
@@ -1271,7 +1271,7 @@ export const AdminDashboard: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-none-none"
                 >
                   Save Achievement
                 </button>
@@ -1283,8 +1283,8 @@ export const AdminDashboard: React.FC = () => {
 
       {/* --- MODAL: Add/Edit Experience --- */}
       {isExperienceModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4 text-white shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-none-none w-full max-w-lg p-6 space-y-4 text-white">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold">
                 {editingExperience ? 'Edit Experience' : 'Add New Experience'}
@@ -1300,7 +1300,7 @@ export const AdminDashboard: React.FC = () => {
                 <select
                   value={experienceFormData.type}
                   onChange={(e) => setExperienceFormData({ ...experienceFormData, type: e.target.value as any })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 >
                   <option value="WORK">Work / Internship</option>
                   <option value="EDUCATION">Education</option>
@@ -1317,7 +1317,7 @@ export const AdminDashboard: React.FC = () => {
                   placeholder="e.g. Sisters of Code Ambassador"
                   value={experienceFormData.title}
                   onChange={(e) => setExperienceFormData({ ...experienceFormData, title: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 />
               </div>
 
@@ -1330,7 +1330,7 @@ export const AdminDashboard: React.FC = () => {
                     placeholder="e.g. CamTech University"
                     value={experienceFormData.organization}
                     onChange={(e) => setExperienceFormData({ ...experienceFormData, organization: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
 
@@ -1341,7 +1341,7 @@ export const AdminDashboard: React.FC = () => {
                     placeholder="e.g. 2024 – Present"
                     value={experienceFormData.period}
                     onChange={(e) => setExperienceFormData({ ...experienceFormData, period: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
               </div>
@@ -1353,7 +1353,7 @@ export const AdminDashboard: React.FC = () => {
                   placeholder="Enter detailed description or bullet points..."
                   value={experienceFormData.description || ''}
                   onChange={(e) => setExperienceFormData({ ...experienceFormData, description: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 />
               </div>
 
@@ -1367,7 +1367,7 @@ export const AdminDashboard: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white rounded-none-none"
                 >
                   Save Experience
                 </button>
@@ -1379,8 +1379,8 @@ export const AdminDashboard: React.FC = () => {
 
       {/* --- MODAL: Add/Edit Tech Category --- */}
       {isTechCategoryModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4 text-white shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-none-none w-full max-w-lg p-6 space-y-4 text-white">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold">
                 {editingTechCategory ? 'Edit Skill Category' : 'Add Skill Category'}
@@ -1399,7 +1399,7 @@ export const AdminDashboard: React.FC = () => {
                   placeholder="e.g. Frontend Engineering"
                   value={techCategoryFormData.category}
                   onChange={(e) => setTechCategoryFormData({ ...techCategoryFormData, category: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 />
               </div>
 
@@ -1408,7 +1408,7 @@ export const AdminDashboard: React.FC = () => {
                 <select
                   value={techCategoryFormData.iconName || 'Code'}
                   onChange={(e) => setTechCategoryFormData({ ...techCategoryFormData, iconName: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 >
                   <option value="Globe">Globe (Web Dev)</option>
                   <option value="Layout">Layout (Frontend)</option>
@@ -1428,7 +1428,7 @@ export const AdminDashboard: React.FC = () => {
                   placeholder="React.js, Next.js 14, Tailwind CSS, Framer Motion"
                   value={techCategoryItemsInput}
                   onChange={(e) => setTechCategoryItemsInput(e.target.value)}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 />
               </div>
 
@@ -1442,7 +1442,7 @@ export const AdminDashboard: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white rounded-none-none"
                 >
                   Save Category
                 </button>
@@ -1454,8 +1454,8 @@ export const AdminDashboard: React.FC = () => {
 
       {/* --- MODAL: Add/Edit Project --- */}
       {isProjectModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl p-6 space-y-4 text-white shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-slate-900 border border-slate-800 rounded-none-none w-full max-w-2xl p-6 space-y-4 text-white max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold">
                 {editingProject ? 'Edit Project' : 'Create New Project'}
@@ -1474,7 +1474,7 @@ export const AdminDashboard: React.FC = () => {
                     required
                     value={projectFormData.title}
                     onChange={(e) => setProjectFormData({ ...projectFormData, title: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
 
@@ -1484,7 +1484,7 @@ export const AdminDashboard: React.FC = () => {
                     type="text"
                     value={projectFormData.category}
                     onChange={(e) => setProjectFormData({ ...projectFormData, category: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
               </div>
@@ -1495,7 +1495,7 @@ export const AdminDashboard: React.FC = () => {
                   rows={3}
                   value={projectFormData.description}
                   onChange={(e) => setProjectFormData({ ...projectFormData, description: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 />
               </div>
 
@@ -1505,7 +1505,7 @@ export const AdminDashboard: React.FC = () => {
                   type="text"
                   value={techStackInput}
                   onChange={(e) => setTechStackInput(e.target.value)}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 />
               </div>
 
@@ -1516,7 +1516,7 @@ export const AdminDashboard: React.FC = () => {
                     type="url"
                     value={projectFormData.githubUrl || ''}
                     onChange={(e) => setProjectFormData({ ...projectFormData, githubUrl: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
 
@@ -1526,7 +1526,7 @@ export const AdminDashboard: React.FC = () => {
                     type="url"
                     value={projectFormData.liveUrl || ''}
                     onChange={(e) => setProjectFormData({ ...projectFormData, liveUrl: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
               </div>
@@ -1537,7 +1537,7 @@ export const AdminDashboard: React.FC = () => {
                   type="text"
                   value={projectFormData.image || ''}
                   onChange={(e) => setProjectFormData({ ...projectFormData, image: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-xl bg-slate-800 border border-slate-700 text-white"
+                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
                 />
               </div>
 
@@ -1551,7 +1551,7 @@ export const AdminDashboard: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded-none-none"
                 >
                   Save Project
                 </button>

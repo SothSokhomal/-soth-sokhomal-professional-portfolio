@@ -40,7 +40,7 @@ export const ToastContainer: React.FC = () => {
           <div
             key={toast.id}
             id={`toast-${toast.id}`}
-            className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl backdrop-blur-xl border shadow-xl transition-all duration-300 animate-in fade-in slide-in-from-bottom-5 ${getBorderColor()}`}
+            className={`pointer-events-auto flex items-start gap-3 p-4 rounded-none-none  border     fade-in slide-in- ${getBorderColor()}`}
           >
             {getIcon()}
             <div className="flex-1 min-w-0">
@@ -49,7 +49,7 @@ export const ToastContainer: React.FC = () => {
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors p-1 -mr-1 -mt-1 rounded-md cursor-pointer"
+              className="text-slate-400 hover:text-slate-800 dark:hover:text-white p-1 -mr-1 -mt-1 rounded-none-none cursor-pointer"
               aria-label="Dismiss"
             >
               <X className="w-4 h-4" />

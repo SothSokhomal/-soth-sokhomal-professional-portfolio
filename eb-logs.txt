@@ -1,0 +1,107 @@
+Retrieving logs...
+============= i-0afdc7cfe3e6c64d9 ==============
+----------------------------------------
+/var/log/eb-engine.log
+----------------------------------------
+2026/09/01 06:04:22.897778 [INFO] Running command: /bin/su webapp -c npm --omit=dev install
+2026/09/01 06:04:46.152240 [INFO] 
+> sothsokhomal-portfolio@1.0.0 postinstall
+> npx prisma generate && npm run build
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 124ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+> sothsokhomal-portfolio@1.0.0 build
+> vite build
+
+
+2026/09/01 06:04:46.153142 [INFO] ┌─────────────────────────────────────────────────────────┐
+│  Update available 6.19.3 -> 8.0.0-rc.12                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+sh: line 1: vite: command not found
+npm error code 127
+npm error path /var/app/staging
+npm error command failed
+npm error command sh -c npx prisma generate && npm run build
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.0.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
+npm notice To update run: npm install -g npm@12.0.2
+npm notice
+npm error A complete log of this run can be found in: /home/webapp/.npm/_logs/2026-09-01T06_04_23_632Z-debug-0.log
+
+2026/09/01 06:04:46.158358 [ERROR] An error occurred during execution of command [app-deploy] - [Use NPM to install dependencies]. Stop running the command. Error: Command /bin/su webapp -c npm --omit=dev install failed with error exit status 127. Stderr:┌─────────────────────────────────────────────────────────┐
+│  Update available 6.19.3 -> 8.0.0-rc.12                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+sh: line 1: vite: command not found
+npm error code 127
+npm error path /var/app/staging
+npm error command failed
+npm error command sh -c npx prisma generate && npm run build
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.0.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
+npm notice To update run: npm install -g npm@12.0.2
+npm notice
+npm error A complete log of this run can be found in: /home/webapp/.npm/_logs/2026-09-01T06_04_23_632Z-debug-0.log
+ 
+
+2026/09/01 06:04:46.158373 [INFO] Executing cleanup logic
+2026/09/01 06:04:46.173307 [INFO] CommandService Response: {"status":"FAILURE","api_version":"1.0","results":[{"status":"FAILURE","msg":"Engine execution has encountered an error.","returncode":1,"events":[{"msg":"Instance deployment: 'npm' failed to install dependencies that you defined in 'package.json'. For details, see 'eb-engine.log'. The deployment failed.","timestamp":1788242686156,"severity":"ERROR"},{"msg":"Instance deployment failed. For details, see 'eb-engine.log'.","timestamp":1788242686160,"severity":"ERROR"}]}]}
+
+2026/09/01 06:04:46.272626 [INFO] Platform Engine finished execution on command: app-deploy
+
+2026/09/01 06:06:13.544762 [INFO] Starting...
+2026/09/01 06:06:13.544817 [INFO] Starting EBPlatform-PlatformEngine
+2026/09/01 06:06:13.544867 [INFO] reading event message file
+2026/09/01 06:06:13.550036 [INFO] Engine received EB command cfn-hup-exec
+
+2026/09/01 06:06:13.725978 [INFO] Running command: /opt/aws/bin/cfn-get-metadata -s arn:aws:cloudformation:ap-southeast-1:532025488774:stack/awseb-e-qpmwykeee9-stack/766f52a0-a5ca-11f1-aa99-0231b6c524f7 -r AWSEBAutoScalingGroup --region ap-southeast-1
+2026/09/01 06:06:14.081915 [INFO] Running command: /opt/aws/bin/cfn-get-metadata -s arn:aws:cloudformation:ap-southeast-1:532025488774:stack/awseb-e-qpmwykeee9-stack/766f52a0-a5ca-11f1-aa99-0231b6c524f7 -r AWSEBBeanstalkMetadata --region ap-southeast-1
+2026/09/01 06:06:14.256021 [INFO] checking whether command bundle-log is applicable to this instance...
+2026/09/01 06:06:14.256040 [INFO] this command is applicable to the instance, thus instance should execute command
+2026/09/01 06:06:14.256045 [INFO] Engine command: (bundle-log)
+
+2026/09/01 06:06:14.257194 [INFO] Executing instruction: GetBundleLogs
+2026/09/01 06:06:14.257200 [INFO] Bundle Logs...
+2026/09/01 06:06:14.333752 [INFO] Executing cleanup logic
+2026/09/01 06:06:14.333850 [INFO] CommandService Response: {"status":"SUCCESS","api_version":"1.0","results":[{"status":"SUCCESS","msg":"Engine execution has succeeded.","returncode":0,"events":[{"msg":"Instance deployment completed successfully.","timestamp":1788242774333,"severity":"INFO"}]}]}
+
+2026/09/01 06:06:14.333873 [INFO] Platform Engine finished execution on command: bundle-log
+
+2026/09/01 06:07:01.686054 [INFO] Starting...
+2026/09/01 06:07:01.686105 [INFO] Starting EBPlatform-PlatformEngine
+2026/09/01 06:07:01.686152 [INFO] reading event message file
+2026/09/01 06:07:01.686633 [INFO] Engine received EB command cfn-hup-exec
+
+2026/09/01 06:07:01.819302 [INFO] Running command: /opt/aws/bin/cfn-get-metadata -s arn:aws:cloudformation:ap-southeast-1:532025488774:stack/awseb-e-qpmwykeee9-stack/766f52a0-a5ca-11f1-aa99-0231b6c524f7 -r AWSEBAutoScalingGroup --region ap-southeast-1
+2026/09/01 06:07:02.338982 [INFO] Running command: /opt/aws/bin/cfn-get-metadata -s arn:aws:cloudformation:ap-southeast-1:532025488774:stack/awseb-e-qpmwykeee9-stack/766f52a0-a5ca-11f1-aa99-0231b6c524f7 -r AWSEBBeanstalkMetadata --region ap-southeast-1
+2026/09/01 06:07:02.663243 [INFO] checking whether command tail-log is applicable to this instance...
+2026/09/01 06:07:02.663259 [INFO] this command is applicable to the instance, thus instance should execute command
+2026/09/01 06:07:02.663265 [INFO] Engine command: (tail-log)
+
+2026/09/01 06:07:02.663326 [INFO] Executing instruction: GetTailLogs
+2026/09/01 06:07:02.663329 [INFO] Tail Logs...
+2026/09/01 06:07:02.668537 [INFO] Running command: tail -n 100 /var/log/eb-engine.log
+
+

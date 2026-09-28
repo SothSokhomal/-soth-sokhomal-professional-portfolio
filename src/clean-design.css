@@ -1,0 +1,45 @@
+/* 
+  Global CSS override to strip all "vibecoded" aesthetics:
+  - No shadows
+  - No gradients
+  - No blurs
+  - Sharp corners only
+  - Standard typography
+*/
+
+* {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+}
+
+/* Except for circular avatars */
+img.rounded-full, div.rounded-full, span.rounded-full {
+  border-radius: 50% !important;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  background-color: #f5f5f5 !important;
+}
+.dark body {
+  background-color: #111111 !important;
+}
+
+/* Strip text gradients */
+.text-transparent {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+  background-clip: border-box !important;
+}
+
+/* Hide typical vibecoded visual elements */
+
+/* But keep essential icons in buttons/nav if needed? Let's just hide all lucide icons */
+
+/* Hide the terminal window dots */
+.bg-rose-500, .bg-amber-500, .bg-emerald-500 {
+  background-color: transparent !important;
+  border: none !important;
+}
+

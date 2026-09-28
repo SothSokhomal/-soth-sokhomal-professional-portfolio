@@ -12,12 +12,12 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-slate-100/90 dark:bg-[#07090f] border-t border-slate-200/80 dark:border-white/5 py-10 text-slate-500 dark:text-slate-400 text-xs transition-colors duration-200">
+    <footer className="bg-slate-100/90 dark:bg-[#07090f] border-t border-slate-200/80 dark:border-white/5 py-10 text-slate-500 dark:text-slate-400 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
         
         {/* Left: Branding & Core Specializations */}
         <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-          <div className="w-8 h-8 rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+          <div className="w-8 h-8 rounded-none-full overflow-hidden bg-slate-200 dark:bg-[#222] shrink-0">
             <img
               src={settings.avatar || "/profile.jpg"}
               alt={settings.name}
@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
           <div>
             <div className="font-bold text-slate-900 dark:text-white tracking-tight text-sm flex items-center justify-center sm:justify-start gap-2">
               <span>Soth Sokhomal</span>
-              <span className="text-[10px] px-1.5 py-0.2 bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono rounded border border-blue-500/20">
+              <span className="text-[10px] px-1.5 py-0.2 bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono rounded-none border border-blue-500/20">
                 CamTech
               </span>
             </div>
@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
             href={settings.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             title="GitHub"
             aria-label="GitHub"
           >
@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
             href={settings.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             title="LinkedIn"
             aria-label="LinkedIn"
           >
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
             href={settings.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             title="Instagram"
             aria-label="Instagram"
           >
@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
             href={settings.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             title="Facebook"
             aria-label="Facebook"
           >
@@ -84,7 +84,7 @@ export const Footer: React.FC = () => {
           </a>
           <a
             href={`mailto:${settings.email}`}
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             title="Email"
             aria-label="Email"
           >
@@ -107,7 +107,7 @@ export const Footer: React.FC = () => {
           ) : (
             <button
               onClick={() => setIsLoginModalOpen(true)}
-              className="text-xs text-slate-500 hover:text-slate-900 dark:text-slate-500 dark:hover:text-slate-300 flex items-center gap-1 transition-colors"
+              className="text-xs text-slate-500 hover:text-slate-900 dark:text-slate-500 dark:hover:text-slate-300 flex items-center gap-1"
             >
               <Shield className="w-3.5 h-3.5" />
               <span>Admin</span>
@@ -116,7 +116,7 @@ export const Footer: React.FC = () => {
 
           <button
             onClick={scrollToTop}
-            className="p-2 rounded-xl bg-white dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/5 transition-colors shadow-2xs cursor-pointer active:scale-95 min-h-[36px] min-w-[36px] flex items-center justify-center"
+            className="p-2 rounded-none-none bg-[#fafafa] dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/5 cursor-pointer active:scale-95 min-h-[36px] min-w-[36px] flex items-center justify-center"
             aria-label="Scroll to top"
           >
             <ArrowUp className="w-4 h-4" />
