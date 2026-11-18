@@ -36,6 +36,10 @@ import {
   Briefcase,
   Terminal,
   Languages,
+  AlertCircle,
+  Lightbulb,
+  Layers,
+  ListChecks,
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon, FacebookIcon } from '../common/BrandIcons';
 import { downloadFileDirectly } from '../../lib/downloadHelper';
@@ -84,23 +88,34 @@ export const AdminDashboard: React.FC = () => {
   // 1. Project Modal State
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
+  const [projectModalTab, setProjectModalTab] = useState<'card' | 'casestudy'>('card');
   const [projectFormData, setProjectFormData] = useState<Partial<Project>>({
     title: '',
-    category: 'Full Stack',
+    category: 'Web App (CRUD)',
     description: '',
+    problem: '',
     technologies: [],
     githubUrl: '',
     liveUrl: '',
-    problem: '',
     features: [],
     contribution: '',
     challenges: '',
     lessonsLearned: '',
-    featured: false,
+    featured: true,
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
   });
   const [techStackInput, setTechStackInput] = useState('');
   const [featuresInput, setFeaturesInput] = useState('');
+
+  // Client-side category suggestions
+  const clientCategories = [
+    'Web App (CRUD)',
+    'AI & Full-Stack',
+    'Frontend Design',
+    'UI Cloning',
+    'Computer Vision',
+    'Game Dev'
+  ];
 
   // 2. Achievement / Certificate Modal State
   const [isAchievementModalOpen, setIsAchievementModalOpen] = useState(false);
@@ -155,21 +170,22 @@ export const AdminDashboard: React.FC = () => {
     setEditingProject(null);
     setProjectFormData({
       title: '',
-      category: 'AI & Full-Stack',
+      category: 'Web App (CRUD)',
       description: '',
-      technologies: ['React', 'Next.js 14', 'TypeScript', 'Node.js', 'Tailwind CSS'],
-      githubUrl: 'https://github.com/SothSokhomal/',
-      liveUrl: 'https://demo.sothsokhomal.dev',
       problem: '',
-      features: ['Modern UI', 'Real-time sync', 'Mobile responsive'],
+      technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js'],
+      githubUrl: '',
+      liveUrl: '',
+      features: ['Real-time financial tracking', 'Interactive visualization', 'Zero auth barrier'],
       contribution: '',
       challenges: '',
       lessonsLearned: '',
       featured: true,
       image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
     });
-    setTechStackInput('React, Next.js 14, TypeScript, Node.js, Tailwind CSS');
-    setFeaturesInput('Modern UI, Real-time sync, Mobile responsive');
+    setTechStackInput('HTML5, CSS3, JavaScript, Node.js');
+    setFeaturesInput('Real-time financial tracking\nInteractive visualization\nZero auth barrier');
+    setProjectModalTab('card');
     setIsProjectModalOpen(true);
   };
 
@@ -177,7 +193,8 @@ export const AdminDashboard: React.FC = () => {
     setEditingProject(project);
     setProjectFormData({ ...project });
     setTechStackInput((project.technologies || []).join(', '));
-    setFeaturesInput((project.features || []).join(', '));
+    setFeaturesInput((project.features || []).join('\n'));
+    setProjectModalTab('card');
     setIsProjectModalOpen(true);
   };
 
@@ -189,11 +206,13 @@ export const AdminDashboard: React.FC = () => {
     }
 
     const techArray = techStackInput.split(',').map((s) => s.trim()).filter(Boolean);
-    const featArray = featuresInput.split(',').map((s) => s.trim()).filter(Boolean);
+    const featArray = featuresInput.includes('\n')
+      ? featuresInput.split('\n').map((s) => s.trim()).filter(Boolean)
+      : featuresInput.split(',').map((s) => s.trim()).filter(Boolean);
 
     const payload: Partial<Project> = {
       ...projectFormData,
-      technologies: techArray.length > 0 ? techArray : ['TypeScript', 'React'],
+      technologies: techArray.length > 0 ? techArray : ['HTML5', 'CSS3', 'JavaScript'],
       features: featArray,
     };
 
@@ -1452,109 +1471,352 @@ export const AdminDashboard: React.FC = () => {
         </div>
       )}
 
-      {/* --- MODAL: Add/Edit Project --- */}
+      {/* --- MODAL: Add/Edit Project (Synchronized with Client-Side Card & Case Study View) --- */}
       {isProjectModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-slate-900 border border-slate-800 rounded-none-none w-full max-w-2xl p-6 space-y-4 text-white max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold">
-                {editingProject ? 'Edit Project' : 'Create New Project'}
-              </h3>
-              <button onClick={() => setIsProjectModalOpen(false)} className="text-slate-400 hover:text-white">
+          <div className="bg-slate-900 border border-slate-800 rounded-none-none w-full max-w-3xl p-6 space-y-5 text-white max-h-[92vh] overflow-y-auto custom-scrollbar">
+            
+            {/* Modal Header */}
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                  <FolderGit2 className="w-5 h-5 text-[#E3A41B]" />
+                  <span>{editingProject ? `Edit Project: ${editingProject.title}` : 'Add New Project'}</span>
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Configure card content and case study details displayed on the client-side portfolio.
+                </p>
+              </div>
+              <button 
+                onClick={() => setIsProjectModalOpen(false)} 
+                className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
+            {/* Sub-Tabs: Client-Side Card vs Case Study Modal */}
+            <div className="flex border-b border-slate-800 gap-2">
+              <button
+                type="button"
+                onClick={() => setProjectModalTab('card')}
+                className={`px-4 py-2 text-xs font-bold border-b-2 transition-colors flex items-center gap-1.5 ${
+                  projectModalTab === 'card'
+                    ? 'border-[#E3A41B] text-[#E3A41B] bg-slate-800/40'
+                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <span>1. Client Card (Homepage View)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setProjectModalTab('casestudy')}
+                className={`px-4 py-2 text-xs font-bold border-b-2 transition-colors flex items-center gap-1.5 ${
+                  projectModalTab === 'casestudy'
+                    ? 'border-[#E3A41B] text-[#E3A41B] bg-slate-800/40'
+                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <span>2. Case Study Deep-Dive (Modal View)</span>
+              </button>
+            </div>
+
             <form onSubmit={handleSaveProject} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-semibold text-slate-300">Project Title</label>
-                  <input
-                    type="text"
-                    required
-                    value={projectFormData.title}
-                    onChange={(e) => setProjectFormData({ ...projectFormData, title: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
-                  />
+              
+              {/* TAB 1: Client Card Fields (Visible on Homepage) */}
+              {projectModalTab === 'card' && (
+                <div className="space-y-4">
+                  {/* Title & Featured Checkbox */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                    <div className="md:col-span-2">
+                      <label className="text-xs font-bold text-slate-300">
+                        Project Title <span className="text-rose-400">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Expense Tracker Web Application"
+                        value={projectFormData.title || ''}
+                        onChange={(e) => setProjectFormData({ ...projectFormData, title: e.target.value })}
+                        className="w-full mt-1 p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B]"
+                      />
+                    </div>
+
+                    <div className="p-2.5 bg-slate-800/60 border border-slate-700 flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        id="featured-toggle"
+                        checked={Boolean(projectFormData.featured)}
+                        onChange={(e) => setProjectFormData({ ...projectFormData, featured: e.target.checked })}
+                        className="w-4 h-4 text-[#E3A41B] bg-slate-900 border-slate-600 rounded cursor-pointer"
+                      />
+                      <label htmlFor="featured-toggle" className="text-xs font-bold text-slate-200 flex items-center gap-1 cursor-pointer">
+                        <Star className="w-3.5 h-3.5 text-[#E3A41B]" />
+                        <span>Featured Badge</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Category with Quick Presets */}
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="text-xs font-bold text-slate-300">Category Tag</label>
+                      <span className="text-[11px] text-slate-400">Click a preset below or type custom</span>
+                    </div>
+                    
+                    <input
+                      type="text"
+                      placeholder="e.g. Web App (CRUD)"
+                      value={projectFormData.category || ''}
+                      onChange={(e) => setProjectFormData({ ...projectFormData, category: e.target.value })}
+                      className="w-full p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B] mb-2"
+                    />
+
+                    {/* Category Presets Matching Client Side */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {clientCategories.map((cat) => (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() => setProjectFormData({ ...projectFormData, category: cat })}
+                          className={`text-[11px] px-2.5 py-1 border transition-colors ${
+                            projectFormData.category === cat
+                              ? 'bg-[#E3A41B] text-[#222840] border-[#E3A41B] font-bold'
+                              : 'bg-slate-800 text-slate-300 border-slate-700 hover:border-slate-500'
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* The Problem (Client-side Problem Block) */}
+                  <div>
+                    <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5 mb-1">
+                      <AlertCircle className="w-3.5 h-3.5 text-[#E3A41B]" />
+                      <span>The Problem Statement (Displayed in client-side problem card)</span>
+                    </label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. Standard financial logs are heavy, require persistent authentication, and contain cluttered visual components."
+                      value={projectFormData.problem || ''}
+                      onChange={(e) => setProjectFormData({ ...projectFormData, problem: e.target.value })}
+                      className="w-full p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B] leading-relaxed"
+                    />
+                  </div>
+
+                  {/* The Solution & Architecture (Client-side Solution Block) */}
+                  <div>
+                    <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5 mb-1">
+                      <Lightbulb className="w-3.5 h-3.5 text-[#E3A41B]" />
+                      <span>The Solution &amp; Architecture (Displayed in client-side solution card)</span>
+                    </label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. A fast daily financial tracker. Enables users to maintain records, visualize spending, and manage transactions in real-time."
+                      value={projectFormData.description || ''}
+                      onChange={(e) => setProjectFormData({ ...projectFormData, description: e.target.value })}
+                      className="w-full p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B] leading-relaxed"
+                    />
+                  </div>
+
+                  {/* Technologies Used */}
+                  <div>
+                    <label className="text-xs font-bold text-slate-300 flex items-center justify-between mb-1">
+                      <span>Technologies Used (Comma-separated, displayed as chips)</span>
+                      <span className="text-[11px] text-slate-400">Separate with commas</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. HTML5, CSS3, JavaScript, Node.js"
+                      value={techStackInput}
+                      onChange={(e) => setTechStackInput(e.target.value)}
+                      className="w-full p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B]"
+                    />
+                    
+                    {/* Live Chip Previews */}
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {techStackInput.split(',').map((t) => t.trim()).filter(Boolean).map((t, idx) => (
+                        <span key={idx} className="px-2 py-0.5 text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-700">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Live Demo & GitHub URLs */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-xs font-bold text-slate-300">Live Demo URL</label>
+                      <input
+                        type="url"
+                        placeholder="https://..."
+                        value={projectFormData.liveUrl || ''}
+                        onChange={(e) => setProjectFormData({ ...projectFormData, liveUrl: e.target.value })}
+                        className="w-full mt-1 p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-bold text-slate-300">GitHub Repository URL</label>
+                      <input
+                        type="url"
+                        placeholder="https://github.com/..."
+                        value={projectFormData.githubUrl || ''}
+                        onChange={(e) => setProjectFormData({ ...projectFormData, githubUrl: e.target.value })}
+                        className="w-full mt-1 p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Image Cover URL & File Upload Dropzone */}
+                  <div className="space-y-2 pt-1 border-t border-slate-800">
+                    <label className="text-xs font-bold text-slate-300">Project Screenshot / Cover Image</label>
+                    
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        placeholder="https://images.unsplash.com/... or paste image URL"
+                        value={projectFormData.image || ''}
+                        onChange={(e) => setProjectFormData({ ...projectFormData, image: e.target.value })}
+                        className="flex-1 p-2 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none"
+                      />
+                    </div>
+
+                    <FileUpload
+                      value={projectFormData.image || ''}
+                      onChange={(url) => setProjectFormData({ ...projectFormData, image: url })}
+                      label="Upload Screenshot Image directly (PNG / JPG / WebP)"
+                      accept="image/*"
+                    />
+
+                    {/* Image Preview Thumbnail */}
+                    {projectFormData.image && (
+                      <div className="relative w-36 h-20 border border-slate-700 overflow-hidden bg-slate-800 mt-2">
+                        <img 
+                          src={projectFormData.image} 
+                          alt="Cover Preview" 
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).src = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80';
+                          }}
+                        />
+                        <span className="absolute bottom-1 right-1 text-[9px] bg-slate-900/90 text-white px-1">
+                          Preview
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 2: Case Study Details (Modal Deep-Dive) */}
+              {projectModalTab === 'casestudy' && (
+                <div className="space-y-4">
+                  {/* Key Features & Capabilities */}
+                  <div>
+                    <label className="text-xs font-bold text-slate-300 flex items-center justify-between mb-1">
+                      <span className="flex items-center gap-1.5">
+                        <ListChecks className="w-3.5 h-3.5 text-[#E3A41B]" />
+                        <span>Key Features &amp; Capabilities</span>
+                      </span>
+                      <span className="text-[11px] text-slate-400">One per line or comma-separated</span>
+                    </label>
+                    <textarea
+                      rows={3}
+                      placeholder={'Real-time expense calculations\nInteractive visual category charts\nResponsive mobile-first interface\nZero-auth local storage persistence'}
+                      value={featuresInput}
+                      onChange={(e) => setFeaturesInput(e.target.value)}
+                      className="w-full p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B] leading-relaxed"
+                    />
+                  </div>
+
+                  {/* Contribution & Architecture */}
+                  <div>
+                    <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5 mb-1">
+                      <Layers className="w-3.5 h-3.5 text-[#E3A41B]" />
+                      <span>Contribution &amp; Technical Architecture</span>
+                    </label>
+                    <textarea
+                      rows={3}
+                      placeholder="e.g. Designed database schema, built REST API endpoints with Node.js and Express, configured state synchronization..."
+                      value={projectFormData.contribution || ''}
+                      onChange={(e) => setProjectFormData({ ...projectFormData, contribution: e.target.value })}
+                      className="w-full p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B] leading-relaxed"
+                    />
+                  </div>
+
+                  {/* Challenges & Solutions */}
+                  <div>
+                    <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5 mb-1">
+                      <AlertCircle className="w-3.5 h-3.5 text-[#E3A41B]" />
+                      <span>Challenges &amp; Technical Solutions</span>
+                    </label>
+                    <textarea
+                      rows={3}
+                      placeholder="e.g. Handling asynchronous concurrency and state synchronization across components without race conditions..."
+                      value={projectFormData.challenges || ''}
+                      onChange={(e) => setProjectFormData({ ...projectFormData, challenges: e.target.value })}
+                      className="w-full p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B] leading-relaxed"
+                    />
+                  </div>
+
+                  {/* Impact & Lessons Learned */}
+                  <div>
+                    <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5 mb-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#E3A41B]" />
+                      <span>Impact &amp; Lessons Learned</span>
+                    </label>
+                    <textarea
+                      rows={3}
+                      placeholder="e.g. Mastered responsive layouts without UI libraries and optimized rendering speed for low-end mobile devices..."
+                      value={projectFormData.lessonsLearned || ''}
+                      onChange={(e) => setProjectFormData({ ...projectFormData, lessonsLearned: e.target.value })}
+                      className="w-full p-2.5 text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-[#E3A41B] leading-relaxed"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Action Buttons */}
+              <div className="flex items-center justify-between pt-4 border-t border-slate-800">
+                <div className="text-[11px] text-slate-400">
+                  {projectModalTab === 'card' ? (
+                    <button
+                      type="button"
+                      onClick={() => setProjectModalTab('casestudy')}
+                      className="text-[#E3A41B] hover:underline flex items-center gap-1"
+                    >
+                      <span>Next: Edit Case Study details →</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setProjectModalTab('card')}
+                      className="text-[#E3A41B] hover:underline flex items-center gap-1"
+                    >
+                      <span>← Back to Card view</span>
+                    </button>
+                  )}
                 </div>
 
-                <div>
-                  <label className="text-xs font-semibold text-slate-300">Category</label>
-                  <input
-                    type="text"
-                    value={projectFormData.category}
-                    onChange={(e) => setProjectFormData({ ...projectFormData, category: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
-                  />
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsProjectModalOpen(false)}
+                    className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-5 py-2 text-xs font-bold bg-[#E3A41B] hover:bg-[#d69614] text-[#222840] transition-colors cursor-pointer"
+                  >
+                    {editingProject ? 'Save Project Changes' : 'Create Project'}
+                  </button>
                 </div>
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-300">Description</label>
-                <textarea
-                  rows={3}
-                  value={projectFormData.description}
-                  onChange={(e) => setProjectFormData({ ...projectFormData, description: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-300">Tech Stack (Comma-separated)</label>
-                <input
-                  type="text"
-                  value={techStackInput}
-                  onChange={(e) => setTechStackInput(e.target.value)}
-                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-semibold text-slate-300">GitHub Repository URL</label>
-                  <input
-                    type="url"
-                    value={projectFormData.githubUrl || ''}
-                    onChange={(e) => setProjectFormData({ ...projectFormData, githubUrl: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs font-semibold text-slate-300">Live Demo URL</label>
-                  <input
-                    type="url"
-                    value={projectFormData.liveUrl || ''}
-                    onChange={(e) => setProjectFormData({ ...projectFormData, liveUrl: e.target.value })}
-                    className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-300">Image Cover URL</label>
-                <input
-                  type="text"
-                  value={projectFormData.image || ''}
-                  onChange={(e) => setProjectFormData({ ...projectFormData, image: e.target.value })}
-                  className="w-full mt-1 p-2 text-xs rounded-none-none bg-slate-800 border border-slate-700 text-white"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setIsProjectModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded-none-none"
-                >
-                  Save Project
-                </button>
               </div>
             </form>
           </div>

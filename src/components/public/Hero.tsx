@@ -3,26 +3,19 @@ import { usePortfolio } from '../../context/PortfolioContext';
 import { 
   Download, 
   ArrowRight, 
-  Award, 
-  Terminal, 
   Mail, 
-  Sparkles, 
   MapPin, 
   Phone, 
   Globe, 
   Check, 
-  ExternalLink,
-  Code2,
-  FolderGit2
+  User
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, InstagramIcon, FacebookIcon } from '../common/BrandIcons';
-import { certificatesData } from '../../data/initialData';
+import { GithubIcon, LinkedinIcon } from '../common/BrandIcons';
 import { downloadFileDirectly } from '../../lib/downloadHelper';
 import { TechIcon } from '../common/TechIcons';
 
 export const Hero: React.FC = () => {
   const { settings, addToast } = usePortfolio();
-  const scrumCert = certificatesData.find((c) => c.credentialId === '1006580') || certificatesData[0];
   const [isDownloading, setIsDownloading] = useState(false);
 
   const handleDownloadCV = async (e: React.MouseEvent) => {
@@ -39,52 +32,77 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section id="home" className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Subtle background ambient mesh */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[400px] /10 /5 /10 blur-[120px] pointer-events-none rounded-none-full" />
-      <div className="absolute top-1/3 right-10 w-[300px] h-[300px] bg-blue-500/5 blur-[90px] pointer-events-none rounded-none-full" />
-
+    <section 
+      id="home" 
+      className="relative pt-24 pb-16 sm:pt-32 sm:pb-20 md:pt-36 md:pb-24 border-b"
+      style={{ backgroundColor: '#E3D7C6', borderColor: '#B5A993' }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center lg:items-center justify-between gap-10 lg:gap-14">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
           
           {/* Left Column: Identity, Narrative & Direct Action */}
           <div className="flex-1 max-w-2xl text-center lg:text-left">
             
             {/* Status Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-none-full bg-[#fafafa]/90 dark:bg-surface border border-slate-200/80 dark:border-white/10 mb-5 mx-auto lg:mx-0">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-none-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-none-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <div 
+              className="inline-flex items-center gap-2.5 px-4 py-2 border mb-6 mx-auto lg:mx-0"
+              style={{
+                backgroundColor: '#F1EBDF',
+                borderColor: '#B5A993',
+                borderRadius: '2px',
+                color: '#222840'
+              }}
+            >
+              <span 
+                className="w-2.5 h-2.5 shrink-0"
+                style={{ backgroundColor: '#E3A41B', borderRadius: '1px', animation: 'uxPulseDot 2.4s ease-in-out infinite' }}
+              />
+              <span className="text-sm font-semibold" style={{ fontFamily: "'Atkinson Hyperlegible', sans-serif" }}>
                 Software Engineering Student • CamTech University
               </span>
             </div>
 
             {/* Greeting & Headline */}
-            <div className="space-y-2 mb-4">
-              <p className="text-base sm:text-lg font-mono font-semibold text-blue-600 dark:text-cyan-400 tracking-tight">
+            <div className="space-y-3 mb-6">
+              <p 
+                className="text-lg sm:text-xl font-bold tracking-tight"
+                style={{ color: '#E3A41B', fontFamily: "'Besley', Georgia, serif" }}
+              >
                 Hi, I'm Rose
               </p>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
-                Software Engineering Student &amp;{' '}
-                <span className="text-[#111111] dark:text-[#fafafa] dark: dark: dark:">
-                  Developer
-                </span>
+              <h1 
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]"
+                style={{ color: '#222840', fontFamily: "'Besley', Georgia, serif" }}
+              >
+                Software Engineering Student &amp; Developer
               </h1>
             </div>
 
             {/* Supporting Statement */}
-            <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6 font-normal">
+            <p 
+              className="text-base sm:text-lg md:text-xl leading-relaxed mb-8 font-normal"
+              style={{ 
+                color: '#222840', 
+                fontFamily: "'Atkinson Hyperlegible', sans-serif",
+                lineHeight: 1.65 
+              }}
+            >
               I build useful digital products, explore applied artificial intelligence and software engineering, and care deeply about combining technical architecture with intuitive user experiences.
             </p>
 
             {/* Core Tech Stack Pill List */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-8">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-8">
               {['React.js', 'Next.js', 'TypeScript', 'Node.js', 'REST APIs', 'OpenCV', 'Figma'].map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-medium rounded-none-none bg-slate-100 dark:bg-surface text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/10"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-semibold border"
+                  style={{
+                    backgroundColor: '#F1EBDF',
+                    borderColor: '#B5A993',
+                    color: '#222840',
+                    borderRadius: '2px',
+                    fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                  }}
                 >
                   <TechIcon name={tech} className="w-4 h-4 shrink-0" />
                   <span>{tech}</span>
@@ -92,23 +110,53 @@ export const Hero: React.FC = () => {
               ))}
             </div>
 
-            {/* 2 Primary CTAs + Download CV */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8">
+            {/* Primary CTAs + Download CV */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-8">
               <a
                 href="#projects"
                 id="hero-view-projects-btn"
-                className="flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-none-none group active:scale-95 cursor-pointer"
+                className="flex items-center gap-2 px-6 py-3.5 text-base font-bold transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: '#222840',
+                  color: '#FFFFFF',
+                  border: '2px solid #222840',
+                  borderRadius: '2px',
+                  fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = '#E3A41B';
+                  e.currentTarget.style.color = '#222840';
+                  e.currentTarget.style.borderColor = '#E3A41B';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = '#222840';
+                  e.currentTarget.style.color = '#FFFFFF';
+                  e.currentTarget.style.borderColor = '#222840';
+                }}
               >
                 <span>View My Projects</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
                 href="#contact"
                 id="hero-connect-btn"
-                className="flex items-center gap-2 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 bg-[#fafafa] dark:bg-surface-elevated hover:bg-slate-50 dark:hover:bg-[#fafafa]/10 border border-slate-200/90 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 rounded-none-none cursor-pointer active:scale-95"
+                className="flex items-center gap-2 px-6 py-3.5 text-base font-bold transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  color: '#222840',
+                  border: '2px solid #222840',
+                  borderRadius: '2px',
+                  fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = '#F1EBDF';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = '#FFFFFF';
+                }}
               >
-                <Mail className="w-4 h-4 text-blue-600 dark:text-cyan-400" />
+                <Mail className="w-4 h-4" style={{ color: '#E3A41B' }} />
                 <span>Let's Connect</span>
               </a>
 
@@ -116,110 +164,283 @@ export const Hero: React.FC = () => {
                 onClick={handleDownloadCV}
                 id="hero-cv-btn"
                 disabled={isDownloading}
-                className="flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100/90 dark:bg-surface/80 hover:bg-slate-200 dark:hover:bg-surface-elevated border border-slate-200/60 dark:border-white/5 rounded-none-none cursor-pointer active:scale-95"
+                className="flex items-center gap-2 px-5 py-3.5 text-base font-bold transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  color: '#222840',
+                  border: '2px solid #222840',
+                  borderRadius: '2px',
+                  fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = '#F1EBDF';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = '#FFFFFF';
+                }}
               >
                 {isDownloading ? (
-                  <Check className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
+                  <Check className="w-4 h-4 text-emerald-600" />
                 ) : (
-                  <Download className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                  <Download className="w-4 h-4" style={{ color: '#E3A41B' }} />
                 )}
                 <span>{isDownloading ? 'Saving CV...' : 'Download Resume'}</span>
               </button>
             </div>
 
             {/* Social Connect Links */}
-            <div className="flex items-center justify-center lg:justify-start gap-3 text-slate-500 dark:text-slate-400 text-sm">
-              <span className="text-xs uppercase tracking-wider text-slate-400 dark:text-slate-500 font-semibold font-mono">
-                Verified:
+            <div className="flex items-center justify-center lg:justify-start gap-3.5 text-sm">
+              <span 
+                className="text-sm font-bold"
+                style={{ color: '#222840', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+              >
+                Find me on:
               </span>
               <a
                 href={settings.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-[#fafafa]/70 dark:bg-surface hover:bg-slate-100 dark:hover:bg-surface-elevated rounded-none-none border border-slate-200/80 dark:border-white/10"
+                className="p-2.5 transition-colors border"
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderColor: '#B5A993',
+                  color: '#222840',
+                  borderRadius: '2px'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = '#222840';
+                  e.currentTarget.style.color = '#E3A41B';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = '#B5A993';
+                  e.currentTarget.style.color = '#222840';
+                }}
                 title="GitHub"
                 aria-label="GitHub Profile"
               >
-                <GithubIcon className="w-4 h-4" />
+                <GithubIcon className="w-5 h-5" />
               </a>
               <a
                 href={settings.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-[#fafafa]/70 dark:bg-surface hover:bg-slate-100 dark:hover:bg-surface-elevated rounded-none-none border border-slate-200/80 dark:border-white/10"
+                className="p-2.5 transition-colors border"
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderColor: '#B5A993',
+                  color: '#222840',
+                  borderRadius: '2px'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = '#222840';
+                  e.currentTarget.style.color = '#E3A41B';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = '#B5A993';
+                  e.currentTarget.style.color = '#222840';
+                }}
                 title="LinkedIn"
                 aria-label="LinkedIn Profile"
               >
-                <LinkedinIcon className="w-4 h-4" />
+                <LinkedinIcon className="w-5 h-5" />
               </a>
               <a
                 href={settings.portfolio}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-[#fafafa]/70 dark:bg-surface hover:bg-slate-100 dark:hover:bg-surface-elevated rounded-none-none border border-slate-200/80 dark:border-white/10"
+                className="p-2.5 transition-colors border"
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderColor: '#B5A993',
+                  color: '#222840',
+                  borderRadius: '2px'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = '#222840';
+                  e.currentTarget.style.color = '#E3A41B';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = '#B5A993';
+                  e.currentTarget.style.color = '#222840';
+                }}
                 title="Portfolio Website"
                 aria-label="Portfolio Website"
               >
-                <Globe className="w-4 h-4 text-blue-600 dark:text-cyan-400" />
+                <Globe className="w-5 h-5" />
               </a>
               <a
                 href={`mailto:${settings.email}`}
-                className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-[#fafafa]/70 dark:bg-surface hover:bg-slate-100 dark:hover:bg-surface-elevated rounded-none-none border border-slate-200/80 dark:border-white/10"
+                className="p-2.5 transition-colors border"
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderColor: '#B5A993',
+                  color: '#222840',
+                  borderRadius: '2px'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = '#222840';
+                  e.currentTarget.style.color = '#E3A41B';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = '#B5A993';
+                  e.currentTarget.style.color = '#222840';
+                }}
                 title="Direct Email"
                 aria-label="Direct Email"
               >
-                <Mail className="w-4 h-4" />
+                <Mail className="w-5 h-5" />
               </a>
               <a
                 href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-[#fafafa]/70 dark:bg-surface hover:bg-slate-100 dark:hover:bg-surface-elevated rounded-none-none border border-slate-200/80 dark:border-white/10"
+                className="p-2.5 transition-colors border"
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderColor: '#B5A993',
+                  color: '#222840',
+                  borderRadius: '2px'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = '#222840';
+                  e.currentTarget.style.color = '#E3A41B';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = '#B5A993';
+                  e.currentTarget.style.color = '#222840';
+                }}
                 title="Phone"
                 aria-label="Phone"
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-5 h-5" />
               </a>
             </div>
           </div>
 
           {/* Right Column: Visual Developer Profile Card */}
-          <div className="w-full max-w-sm sm:max-w-md lg:w-[380px] xl:w-[420px] relative">
-            <div className="absolute -inset-2 /20 /15 /20 rounded-none-none blur-xl opacity-60 pointer-events-none" />
+          <div className="w-full max-w-sm sm:max-w-md lg:w-[380px] xl:w-[420px]">
+            <div 
+              className="p-5 border"
+              style={{
+                backgroundColor: '#F1EBDF',
+                borderColor: '#B5A993',
+                borderRadius: '2px',
+                borderWidth: '2px'
+              }}
+            >
+              {/* Visual Portrait Stage */}
+              <div 
+                className="relative w-full h-80 sm:h-96 overflow-hidden mb-4 border"
+                style={{
+                  borderColor: '#B5A993',
+                  borderRadius: '2px',
+                  borderWidth: '2px',
+                  backgroundColor: '#E3D7C6'
+                }}
+              >
+                <img
+                  src={settings.profileImageUrl || settings.avatar || "/img/Soth vannak rothchansokhomal.jpg"}
+                  alt={settings.name}
+                  className="w-full h-full object-cover object-top"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = '/img/Soth vannak rothchansokhomal.jpg';
+                  }}
+                />
 
-            <div className="relative rounded-none-none p-[1px] /30 /20 /30">
-              <div className="bg-[#fafafa]/95 dark:bg-[#0e1320]/95 rounded-none-[23px] overflow-hidden p-5 border border-slate-200/80 dark:border-white/10">
-                
-                {/* Visual Portrait Stage */}
-                <div className="relative w-full h-72 sm:h-80 overflow-hidden mb-4 dark: dark: group/photo">
-                  <img
-                    src={settings.profileImageUrl || settings.avatar || "/img/Soth vannak rothchansokhomal.jpg"}
-                    alt={settings.name}
-                    className="w-full h-full object-cover object-top"
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = '/img/Soth vannak rothchansokhomal.jpg';
-                    }}
-                  />
-                  {/* Gradient Overlay Removed for clean design */}
-
-                  <div className="absolute bottom-3 left-3 right-3 bg-black/80 p-2 text-white">
-                    <div className="text-base font-bold tracking-tight">
-                      {settings.name}
-                    </div>
-                    <div className="text-xs flex items-center gap-1 mt-1">
-                      <span>{settings.location}</span>
-                    </div>
+                {/* Bottom Overlay Info on Photo with High-Contrast Navy Plaque */}
+                <div 
+                  className="absolute bottom-0 left-0 right-0 p-3.5 border-t"
+                  style={{
+                    backgroundColor: 'rgba(34, 40, 64, 0.95)',
+                    borderColor: '#B5A993',
+                    color: '#FFFFFF'
+                  }}
+                >
+                  <div 
+                    className="text-lg font-bold tracking-tight"
+                    style={{ fontFamily: "'Besley', Georgia, serif", color: '#FFFFFF' }}
+                  >
+                    {settings.name}
+                  </div>
+                  <div 
+                    className="text-xs font-semibold flex items-center gap-1.5 mt-0.5"
+                    style={{ color: '#E3A41B', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                  >
+                    <MapPin className="w-3.5 h-3.5 inline shrink-0" style={{ color: '#E3A41B' }} />
+                    <span>{settings.location}</span>
                   </div>
                 </div>
-
-                {/* Simple Developer Summary instead of Terminal */}
-                <div className="p-3 border-t border-slate-200 dark:border-slate-800">
-                  <div className="space-y-1 text-sm">
-                    <div><strong>Major:</strong> Software Engineering</div>
-                    <div><strong>University:</strong> CamTech</div>
-                    <div><strong>Roles:</strong> Full-Stack Developer, Software Architect, AI Enthusiast</div>
-                  </div>
-                </div>
-
               </div>
+
+              {/* Developer Profile Overview Card */}
+              <div 
+                className="p-4 border"
+                style={{
+                  backgroundColor: '#222840',
+                  borderColor: '#222840',
+                  borderRadius: '2px',
+                  color: '#FFFFFF'
+                }}
+              >
+                <div 
+                  className="flex items-center justify-between pb-2.5 border-b mb-3"
+                  style={{ borderColor: 'rgba(255, 255, 255, 0.15)' }}
+                >
+                  <span 
+                    className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
+                    style={{ color: '#E3A41B', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                  >
+                    <User className="w-3.5 h-3.5" />
+                    <span>Profile Summary</span>
+                  </span>
+                  <span 
+                    className="text-xs font-bold"
+                    style={{ color: '#D6CCBA' }}
+                  >
+                    CamTech
+                  </span>
+                </div>
+
+                <div 
+                  className="space-y-2.5 text-xs"
+                  style={{ fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                >
+                  <div className="flex justify-between items-center text-sm">
+                    <span style={{ color: '#D6CCBA' }}>Major</span>
+                    <span className="font-bold text-white">Software Engineering</span>
+                  </div>
+                  <div className="flex justify-between items-center text-sm">
+                    <span style={{ color: '#D6CCBA' }}>University</span>
+                    <span className="font-bold" style={{ color: '#E3A41B' }}>CamTech University</span>
+                  </div>
+                  <div 
+                    className="pt-2.5 border-t space-y-2"
+                    style={{ borderColor: 'rgba(255, 255, 255, 0.15)' }}
+                  >
+                    <span 
+                      className="text-xs font-bold block"
+                      style={{ color: '#D6CCBA' }}
+                    >
+                      Focus Disciplines
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['Full-Stack Developer', 'Software Architect', 'AI & Machine Learning'].map((role) => (
+                        <span 
+                          key={role}
+                          className="px-2.5 py-1 text-xs font-bold border"
+                          style={{
+                            backgroundColor: '#F1EBDF',
+                            borderColor: '#B5A993',
+                            color: '#222840',
+                            borderRadius: '2px'
+                          }}
+                        >
+                          {role}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
 

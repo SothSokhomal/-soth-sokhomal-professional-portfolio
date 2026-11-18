@@ -2,16 +2,10 @@ import React, { useState, useMemo } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { 
   ExternalLink, 
-  Layers, 
-  Sparkles, 
   AlertCircle, 
-  CheckCircle2, 
-  UserCheck, 
   FolderGit2, 
   Search, 
   ArrowRight,
-  TrendingUp,
-  SlidersHorizontal,
   Lightbulb
 } from 'lucide-react';
 import { GithubIcon } from '../common/BrandIcons';
@@ -42,106 +36,227 @@ export const ProjectsBento: React.FC = () => {
   }, [projects, selectedFilter, searchQuery]);
 
   return (
-    <section id="projects" className="py-20 md:py-28 relative">
+    <section 
+      id="projects" 
+      className="py-20 md:py-28 relative border-t"
+      style={{ backgroundColor: '#E3D7C6', borderColor: '#B5A993' }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none-none bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3 border border-blue-500/20">
-              <FolderGit2 className="w-3.5 h-3.5" />
-              <span>Case Studies, Projects &amp; Startups</span>
+            <div 
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 border mb-3"
+              style={{
+                backgroundColor: '#F1EBDF',
+                borderColor: '#B5A993',
+                color: '#222840',
+                borderRadius: '2px',
+                fontFamily: "'Atkinson Hyperlegible', sans-serif"
+              }}
+            >
+              <FolderGit2 className="w-4 h-4" style={{ color: '#E3A41B' }} />
+              <span className="text-xs font-bold">Case Studies, Projects &amp; Startups</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 
+              className="text-3xl sm:text-4xl font-extrabold tracking-tight"
+              style={{ color: '#222840', fontFamily: "'Besley', Georgia, serif" }}
+            >
               Featured Projects
             </h2>
           </div>
 
           {/* Quick Search */}
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="relative w-full md:w-80">
+            <Search 
+              className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" 
+              style={{ color: '#222840' }}
+            />
             <input
               type="text"
               placeholder="Search stack or title..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10 rounded-none-none focus:outline-none focus:border-blue-500 text-slate-900 dark:text-white placeholder:text-slate-400"
+              className="w-full pl-11 pr-4 py-3 text-sm border focus:outline-none transition-colors"
+              style={{
+                backgroundColor: '#FFFFFF',
+                borderColor: '#B5A993',
+                color: '#222840',
+                borderRadius: '2px',
+                borderWidth: '2px',
+                fontFamily: "'Atkinson Hyperlegible', sans-serif"
+              }}
+              onFocus={(e) => {
+                e.currentTarget.style.borderColor = '#222840';
+              }}
+              onBlur={(e) => {
+                e.currentTarget.style.borderColor = '#B5A993';
+              }}
             />
           </div>
         </div>
 
         {/* Filter Tabs Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-12 no-scrollbar">
-          {filterCategories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedFilter(cat)}
-              className={`px-4 py-2 text-xs font-medium rounded-none-none   shrink-0 cursor-pointer ${
-                selectedFilter === cat
-                  ? 'bg-blue-600 text-white font-semibold  '
-                  : 'bg-[#fafafa] dark:bg-surface hover:bg-slate-50 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-slate-200/80 dark:border-white/5 '
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
+          {filterCategories.map((cat) => {
+            const isActive = selectedFilter === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setSelectedFilter(cat)}
+                className="px-4 py-2.5 text-xs sm:text-sm font-bold border shrink-0 cursor-pointer transition-colors"
+                style={{
+                  backgroundColor: isActive ? '#222840' : '#F1EBDF',
+                  borderColor: isActive ? '#222840' : '#B5A993',
+                  color: isActive ? '#FFFFFF' : '#222840',
+                  borderRadius: '2px',
+                  borderWidth: '2px',
+                  fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                }}
+                onMouseEnter={(e) => {
+                  if (!isActive) {
+                    e.currentTarget.style.backgroundColor = '#FFFFFF';
+                    e.currentTarget.style.borderColor = '#222840';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!isActive) {
+                    e.currentTarget.style.backgroundColor = '#F1EBDF';
+                    e.currentTarget.style.borderColor = '#B5A993';
+                  }
+                }}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Alternating Featured Projects Showcase */}
+        {/* Featured Projects Showcase */}
         {filteredProjects.length === 0 ? (
-          <div className="text-center py-16 p-8 rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10">
-            <Search className="w-8 h-8 text-slate-400 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">No projects found</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <div 
+            className="text-center py-16 p-8 border"
+            style={{
+              backgroundColor: '#F1EBDF',
+              borderColor: '#B5A993',
+              borderRadius: '2px',
+              borderWidth: '2px'
+            }}
+          >
+            <Search className="w-8 h-8 mx-auto mb-3" style={{ color: '#222840' }} />
+            <h3 
+              className="text-lg font-bold"
+              style={{ color: '#222840', fontFamily: "'Besley', Georgia, serif" }}
+            >
+              No projects found
+            </h3>
+            <p 
+              className="text-sm mt-1"
+              style={{ color: '#3A4160', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+            >
               Try adjusting your search query or switching category filters.
             </p>
           </div>
         ) : (
-          <div className="space-y-12 lg:space-y-16">
+          <div key={`${selectedFilter}-${searchQuery}`} className="space-y-12 animate-ux-fade">
             {filteredProjects.map((project: ProjectData, index: number) => {
               const isEven = index % 2 === 0;
               return (
                 <div
                   key={project.id}
                   id={`project-card-${project.id}`}
-                  className="glass-panel rounded-none-none p-6 sm:p-8 md:p-10 border border-slate-200/90 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 hover:"
+                  className="p-6 sm:p-8 md:p-10 border transition-colors"
+                  style={{
+                    backgroundColor: '#F1EBDF',
+                    borderColor: '#B5A993',
+                    borderRadius: '2px',
+                    borderWidth: '2px'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = '#222840';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = '#B5A993';
+                  }}
                 >
                   <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${isEven ? '' : 'lg:flex-row-reverse'}`}>
                     
                     {/* Visual Media Column */}
                     <div className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                      <div className="relative rounded-none-none overflow-hidden border border-slate-200/80 dark:border-white/10 group/img bg-slate-900">
+                      <div 
+                        className="relative overflow-hidden border"
+                        style={{
+                          borderColor: '#B5A993',
+                          borderRadius: '2px',
+                          borderWidth: '2px',
+                          backgroundColor: '#222840'
+                        }}
+                      >
                         {/* Aspect Ratio Box */}
                         <div className="aspect-[16/10] w-full overflow-hidden">
                           <img
                             src={project.image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80'}
                             alt={project.title}
-                            className="w-full h-full object-cover group-hover/img:scale-105"
+                            className="w-full h-full object-cover"
                           />
                         </div>
 
-                        {/* Top Gradient Overlay & Category Tag */}
-                        <div className="absolute inset-0 /80 /20 pointer-events-none" />
-
+                        {/* Top Category Tag */}
                         <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                          <span className="px-3 py-1 text-xs font-mono font-semibold rounded-none-none bg-slate-900/90 text-white border border-white/15">
+                          <span 
+                            className="px-3 py-1 text-xs font-bold border"
+                            style={{
+                              backgroundColor: '#222840',
+                              borderColor: '#B5A993',
+                              color: '#FFFFFF',
+                              borderRadius: '2px',
+                              fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                            }}
+                          >
                             {project.category}
                           </span>
                           {project.featured && (
-                            <span className="px-2.5 py-1 text-xs font-mono font-medium rounded-none-none bg-amber-500/90 text-slate-950">
+                            <span 
+                              className="px-2.5 py-1 text-xs font-bold border"
+                              style={{
+                                backgroundColor: '#E3A41B',
+                                borderColor: '#E3A41B',
+                                color: '#222840',
+                                borderRadius: '2px',
+                                fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                              }}
+                            >
                               Featured
                             </span>
                           )}
                         </div>
 
                         {/* Bottom Overlay Info on Photo */}
-                        <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-xs text-slate-200">
-                          <span className="font-mono text-[11px] text-cyan-300">
+                        <div 
+                          className="absolute bottom-0 left-0 right-0 p-3 border-t flex items-center justify-between"
+                          style={{
+                            backgroundColor: 'rgba(34, 40, 64, 0.95)',
+                            borderColor: '#B5A993',
+                            color: '#FFFFFF'
+                          }}
+                        >
+                          <span 
+                            className="text-xs font-semibold"
+                            style={{ color: '#D6CCBA', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                          >
                             {project.technologies.slice(0, 3).join(' • ')}
                           </span>
                           <button
                             onClick={() => setSelectedProject(project)}
-                            className="px-3 py-1 text-xs font-semibold text-white bg-blue-600/90 hover:bg-blue-600 rounded-none-none cursor-pointer"
+                            className="px-3 py-1.5 text-xs font-bold border cursor-pointer transition-colors"
+                            style={{
+                              backgroundColor: '#E3A41B',
+                              borderColor: '#E3A41B',
+                              color: '#222840',
+                              borderRadius: '2px',
+                              fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                            }}
                           >
                             Case Study Preview
                           </button>
@@ -152,10 +267,16 @@ export const ProjectsBento: React.FC = () => {
                     {/* Information Details Column */}
                     <div className={`lg:col-span-6 space-y-4 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                       <div>
-                        <div className="text-xs font-mono font-semibold text-blue-600 dark:text-cyan-400 uppercase tracking-wider mb-1">
+                        <div 
+                          className="text-xs font-bold uppercase tracking-wider mb-1"
+                          style={{ color: '#E3A41B', fontFamily: "'Besley', Georgia, serif" }}
+                        >
                           Project #{index + 1}
                         </div>
-                        <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        <h3 
+                          className="text-2xl sm:text-3xl font-extrabold tracking-tight"
+                          style={{ color: '#222840', fontFamily: "'Besley', Georgia, serif" }}
+                        >
                           {project.title}
                         </h3>
                       </div>
@@ -163,24 +284,52 @@ export const ProjectsBento: React.FC = () => {
                       {/* Problem & Solution Mini Split */}
                       <div className="space-y-3 pt-1">
                         {project.problem && (
-                          <div className="p-3.5 rounded-none-none bg-slate-50 dark:bg-surface/60 border border-slate-200/60 dark:border-white/5">
-                            <div className="flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 mb-1">
-                              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <div 
+                            className="p-4 border"
+                            style={{
+                              backgroundColor: '#E3D7C6',
+                              borderColor: '#B5A993',
+                              borderRadius: '2px',
+                              borderWidth: '1.5px'
+                            }}
+                          >
+                            <div 
+                              className="flex items-center gap-1.5 text-xs font-bold mb-1"
+                              style={{ color: '#222840', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                            >
+                              <AlertCircle className="w-4 h-4 shrink-0" style={{ color: '#E3A41B' }} />
                               <span>The Problem</span>
                             </div>
-                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <p 
+                              className="text-sm leading-relaxed"
+                              style={{ color: '#222840', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                            >
                               {project.problem}
                             </p>
                           </div>
                         )}
 
                         {project.description && (
-                          <div className="p-3.5 rounded-none-none bg-slate-50 dark:bg-surface/60 border border-slate-200/60 dark:border-white/5">
-                            <div className="flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-cyan-400 mb-1">
-                              <Lightbulb className="w-3.5 h-3.5 shrink-0" />
-                              <span>The Solution & Architecture</span>
+                          <div 
+                            className="p-4 border"
+                            style={{
+                              backgroundColor: '#E3D7C6',
+                              borderColor: '#B5A993',
+                              borderRadius: '2px',
+                              borderWidth: '1.5px'
+                            }}
+                          >
+                            <div 
+                              className="flex items-center gap-1.5 text-xs font-bold mb-1"
+                              style={{ color: '#222840', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                            >
+                              <Lightbulb className="w-4 h-4 shrink-0" style={{ color: '#E3A41B' }} />
+                              <span>The Solution &amp; Architecture</span>
                             </div>
-                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <p 
+                              className="text-sm leading-relaxed"
+                              style={{ color: '#222840', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                            >
                               {project.description}
                             </p>
                           </div>
@@ -189,14 +338,24 @@ export const ProjectsBento: React.FC = () => {
 
                       {/* Tech Stack Badges */}
                       <div className="pt-1">
-                        <div className="text-[11px] font-mono uppercase text-slate-400 dark:text-slate-500 font-semibold mb-2">
+                        <div 
+                          className="text-xs font-bold mb-2"
+                          style={{ color: '#222840', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                        >
                           Technologies Used
                         </div>
-                        <div className="flex flex-wrap gap-1.5">
+                        <div className="flex flex-wrap gap-2">
                           {project.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="px-2.5 py-1 text-xs font-medium rounded-none-none bg-slate-100 dark:bg-surface text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-white/5"
+                              className="px-2.5 py-1 text-xs font-bold border"
+                              style={{
+                                backgroundColor: '#FFFFFF',
+                                borderColor: '#B5A993',
+                                color: '#222840',
+                                borderRadius: '2px',
+                                fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                              }}
                             >
                               {tech}
                             </span>
@@ -209,10 +368,28 @@ export const ProjectsBento: React.FC = () => {
                         <button
                           onClick={() => setSelectedProject(project)}
                           id={`btn-case-study-${project.id}`}
-                          className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-none-none cursor-pointer active:scale-95"
+                          className="flex items-center gap-2 px-5 py-3 text-sm font-bold border transition-colors cursor-pointer"
+                          style={{
+                            backgroundColor: '#222840',
+                            borderColor: '#222840',
+                            color: '#FFFFFF',
+                            borderRadius: '2px',
+                            borderWidth: '2px',
+                            fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.backgroundColor = '#E3A41B';
+                            e.currentTarget.style.borderColor = '#E3A41B';
+                            e.currentTarget.style.color = '#222840';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.backgroundColor = '#222840';
+                            e.currentTarget.style.borderColor = '#222840';
+                            e.currentTarget.style.color = '#FFFFFF';
+                          }}
                         >
                           <span>View Full Case Study</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowRight className="w-4 h-4" />
                         </button>
 
                         {project.liveUrl && (
@@ -220,9 +397,23 @@ export const ProjectsBento: React.FC = () => {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-[#fafafa] dark:bg-surface-elevated hover:bg-slate-50 dark:hover:bg-[#fafafa]/10 border border-slate-200/80 dark:border-white/10 rounded-none-none active:scale-95"
+                            className="flex items-center gap-2 px-4 py-3 text-sm font-bold border transition-colors cursor-pointer"
+                            style={{
+                              backgroundColor: '#FFFFFF',
+                              borderColor: '#222840',
+                              color: '#222840',
+                              borderRadius: '2px',
+                              borderWidth: '2px',
+                              fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.backgroundColor = '#F1EBDF';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.backgroundColor = '#FFFFFF';
+                            }}
                           >
-                            <ExternalLink className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
+                            <ExternalLink className="w-4 h-4" style={{ color: '#E3A41B' }} />
                             <span>Live Demo</span>
                           </a>
                         )}
@@ -232,9 +423,23 @@ export const ProjectsBento: React.FC = () => {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-[#fafafa] dark:bg-surface-elevated hover:bg-slate-50 dark:hover:bg-[#fafafa]/10 border border-slate-200/80 dark:border-white/10 rounded-none-none active:scale-95"
+                            className="flex items-center gap-2 px-4 py-3 text-sm font-bold border transition-colors cursor-pointer"
+                            style={{
+                              backgroundColor: '#FFFFFF',
+                              borderColor: '#222840',
+                              color: '#222840',
+                              borderRadius: '2px',
+                              borderWidth: '2px',
+                              fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.backgroundColor = '#F1EBDF';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.backgroundColor = '#FFFFFF';
+                            }}
                           >
-                            <GithubIcon className="w-3.5 h-3.5" />
+                            <GithubIcon className="w-4 h-4" />
                             <span>GitHub</span>
                           </a>
                         )}

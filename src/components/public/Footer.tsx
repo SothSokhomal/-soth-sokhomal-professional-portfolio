@@ -1,23 +1,22 @@
 import React from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
-import { Shield, ArrowUp, Mail, Globe, Phone } from 'lucide-react';
+import { Shield, ArrowUp, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon, FacebookIcon } from '../common/BrandIcons';
-import { ThemeToggle } from '../common/ThemeToggle';
 
 export const Footer: React.FC = () => {
-  const { settings, isAdmin, setActiveView, setIsLoginModalOpen } = usePortfolio();
+  const { settings, isAdmin, setActiveView, setIsLoginModalOpen, setLegalModal } = usePortfolio();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-slate-100/90 dark:bg-[#07090f] border-t border-slate-200/80 dark:border-white/5 py-10 text-slate-500 dark:text-slate-400 text-xs">
+    <footer className="bg-[#222840] border-t-2 border-[#323A5C] py-8 text-[#D6CCBA] text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
         
-        {/* Left: Branding & Core Specializations */}
+        {/* Left: Branding & Role */}
         <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-          <div className="w-8 h-8 rounded-none-full overflow-hidden bg-slate-200 dark:bg-[#222] shrink-0">
+          <div className="w-8 h-8 overflow-hidden bg-[#323A5C] shrink-0 border border-[#3A4160]">
             <img
               src={settings.avatar || "/profile.jpg"}
               alt={settings.name}
@@ -28,14 +27,14 @@ export const Footer: React.FC = () => {
             />
           </div>
           <div>
-            <div className="font-bold text-slate-900 dark:text-white tracking-tight text-sm flex items-center justify-center sm:justify-start gap-2">
+            <div className="font-bold text-white tracking-tight text-sm flex items-center justify-center sm:justify-start gap-2">
               <span>Soth Sokhomal</span>
-              <span className="text-[10px] px-1.5 py-0.2 bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono rounded-none border border-blue-500/20">
+              <span className="text-[10px] px-1.5 py-0.5 bg-[#323A5C] text-[#E3A41B] font-mono border border-[#3A4160] font-bold">
                 CamTech
               </span>
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              Software Engineering • Development • UX/UI • AI
+            <div className="text-[11px] text-[#D6CCBA]">
+              Software Engineering • Web Development • UX/UI • AI
             </div>
           </div>
         </div>
@@ -46,7 +45,7 @@ export const Footer: React.FC = () => {
             href={settings.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="p-2 text-white hover:text-[#E3A41B] transition-colors"
             title="GitHub"
             aria-label="GitHub"
           >
@@ -56,7 +55,7 @@ export const Footer: React.FC = () => {
             href={settings.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="p-2 text-white hover:text-[#E3A41B] transition-colors"
             title="LinkedIn"
             aria-label="LinkedIn"
           >
@@ -66,7 +65,7 @@ export const Footer: React.FC = () => {
             href={settings.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="p-2 text-white hover:text-[#E3A41B] transition-colors"
             title="Instagram"
             aria-label="Instagram"
           >
@@ -76,7 +75,7 @@ export const Footer: React.FC = () => {
             href={settings.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="p-2 text-white hover:text-[#E3A41B] transition-colors"
             title="Facebook"
             aria-label="Facebook"
           >
@@ -84,7 +83,7 @@ export const Footer: React.FC = () => {
           </a>
           <a
             href={`mailto:${settings.email}`}
-            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="p-2 text-white hover:text-[#E3A41B] transition-colors"
             title="Email"
             aria-label="Email"
           >
@@ -92,14 +91,12 @@ export const Footer: React.FC = () => {
           </a>
         </div>
 
-        {/* Right: Theme, CMS & Back to top */}
+        {/* Right: CMS & Back to top */}
         <div className="flex items-center gap-3">
-          <ThemeToggle variant="pill" id="footer-theme-toggle" />
-
           {isAdmin ? (
             <button
               onClick={() => setActiveView('admin')}
-              className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+              className="text-xs font-bold text-[#E3A41B] hover:underline flex items-center gap-1 cursor-pointer"
             >
               <Shield className="w-3.5 h-3.5" />
               <span>Admin</span>
@@ -107,7 +104,7 @@ export const Footer: React.FC = () => {
           ) : (
             <button
               onClick={() => setIsLoginModalOpen(true)}
-              className="text-xs text-slate-500 hover:text-slate-900 dark:text-slate-500 dark:hover:text-slate-300 flex items-center gap-1"
+              className="text-xs text-[#D6CCBA] hover:text-white flex items-center gap-1 cursor-pointer"
             >
               <Shield className="w-3.5 h-3.5" />
               <span>Admin</span>
@@ -116,7 +113,7 @@ export const Footer: React.FC = () => {
 
           <button
             onClick={scrollToTop}
-            className="p-2 rounded-none-none bg-[#fafafa] dark:bg-surface hover:bg-slate-200 dark:hover:bg-surface-elevated text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/5 cursor-pointer active:scale-95 min-h-[36px] min-w-[36px] flex items-center justify-center"
+            className="p-2 bg-[#323A5C] hover:bg-[#323A5C] text-white hover:text-[#E3A41B] border border-[#323A5C] cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
             aria-label="Scroll to top"
           >
             <ArrowUp className="w-4 h-4" />
@@ -125,8 +122,27 @@ export const Footer: React.FC = () => {
 
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-4 border-t border-slate-200/60 dark:border-white/5 text-center text-[11px] text-slate-400 dark:text-slate-500">
-        &copy; {new Date().getFullYear()} Soth Vannak RothChansokhomal.
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-5 border-t border-[#323A5C] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#D6CCBA]">
+        <div>
+          &copy; {new Date().getFullYear()} Soth Vannak RothChansokhomal (Rose). All rights reserved.
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setLegalModal('privacy')}
+            className="hover:text-[#E3A41B] hover:underline cursor-pointer transition-colors"
+          >
+            Privacy Policy
+          </button>
+          <span>•</span>
+          <button
+            type="button"
+            onClick={() => setLegalModal('terms')}
+            className="hover:text-[#E3A41B] hover:underline cursor-pointer transition-colors"
+          >
+            Terms of Service
+          </button>
+        </div>
       </div>
     </footer>
   );

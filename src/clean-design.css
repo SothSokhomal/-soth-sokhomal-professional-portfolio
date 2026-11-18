@@ -1,45 +1,546 @@
-/* 
-  Global CSS override to strip all "vibecoded" aesthetics:
-  - No shadows
-  - No gradients
-  - No blurs
-  - Sharp corners only
-  - Standard typography
-*/
+/* ==========================================================================
+   HANDCRAFTED EDITORIAL DESIGN SYSTEM - COLOR & ACCESSIBILITY OVERRIDES
+   Color Palette:
+   - Canvas / Page Background: #E3D7C6 (Sage)
+   - Header & Footer Background: #222840 (Deep Navy)
+   - Primary Text / Deep Accent: #222840 (Deep Navy)
+   - Warm CTA Accent: #E3A41B (Warm Amber Gold)
+   - Cards & Form Field Surfaces: #F1EBDF (Warm Off-White)
+   - Structural Lines & Borders: #B5A993 (Muted Sage Border)
+   - Text on Navy: #FFFFFF / #F1EBDF
+   ========================================================================== */
 
-* {
+/* 1. Global Color Tokens & Fonts */
+:root,
+.light,
+.dark {
+  --background: 227, 215, 198 !important;        /* #E3D7C6 */
+  --background-subtle: 241, 235, 223 !important; /* #F1EBDF */
+  --foreground: 34, 40, 64 !important;           /* #222840 */
+  --foreground-muted: 45, 74, 104 !important;    /* #2d4a68 */
+  --card: 241, 235, 223 !important;              /* #F1EBDF */
+  --card-foreground: 34, 40, 64 !important;      /* #222840 */
+  --card-border: 181, 169, 147 !important;       /* #B5A993 */
+  --surface: 241, 235, 223 !important;           /* #F1EBDF */
+  --surface-elevated: 255, 255, 255 !important;
+  --primary: 34, 40, 64 !important;              /* #222840 */
+  --primary-foreground: 255, 255, 255 !important;
+  --border: 181, 169, 147 !important;            /* #B5A993 */
+  --input: 181, 169, 147 !important;             /* #B5A993 */
+  --ring: 34, 40, 64 !important;
+
+  --font-heading: 'Besley', Georgia, serif;
+  --font-body: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 2. Base Typography & Background (Identical Across All Devices) */
+html {
+  scroll-behavior: smooth !important;
+  scroll-padding-top: 90px !important;
+}
+
+html, body, #root {
+  background-color: #E3D7C6 !important;
+  color: #222840 !important;
+  font-family: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Force identical design system across all devices, even in dark mode OS */
+@media (prefers-color-scheme: dark) {
+  html, body, #root {
+    background-color: #E3D7C6 !important;
+    color: #222840 !important;
+  }
+}
+
+/* UX/UI Motion System - Natural Deceleration & Micro-Interactions */
+@keyframes uxFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes uxModalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes uxOverlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes uxMobileMenuDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes uxPulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+/* Universal Butter-Smooth Interactive Transition (Doherty Threshold < 250ms) */
+a, button, input, textarea, select, [role="button"] {
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 180ms ease !important;
+}
+
+/* Tactile press response on buttons */
+button:active, a.cursor-pointer:active, input[type="submit"]:active {
+  transform: scale(0.985) !important;
+}
+
+/* Interactive Card Micro-Lift on Hover to Communicate Affordance */
+#projects div[id^="project-card-"],
+#skills div.p-6,
+#process div.p-6,
+#about div.p-5,
+#experience div.bg-\[\#F1EBDF\] {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms ease,
+              background-color 200ms ease !important;
+}
+
+#projects div[id^="project-card-"]:hover,
+#skills div.p-6:hover,
+#process div.p-6:hover,
+#about div.p-5:hover,
+#experience div.bg-\[\#F1EBDF\]:hover {
+  transform: translateY(-2px) !important;
+}
+
+/* Animation Utility Classes */
+.animate-ux-fade {
+  animation: uxFadeIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.animate-ux-modal {
+  animation: uxModalPop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.animate-ux-overlay {
+  animation: uxOverlayFade 180ms ease forwards !important;
+}
+
+.animate-ux-mobile-menu {
+  animation: uxMobileMenuDrop 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+/* Scroll Reveal on Sections */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 420ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: opacity, transform;
+}
+
+.section-reveal.section-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Accessibility: Respect prefers-reduced-motion (WCAG 2.2 AAA requirement) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .section-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Besley', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #222840 !important;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-weight: 800 !important;
+}
+
+/* 3. Anti-AI Slop Kills: No harsh gradients, no glass, no glowing orbs, no shadows */
+*, *::before, *::after {
   box-shadow: none !important;
+  text-shadow: none !important;
   backdrop-filter: none !important;
-  border-radius: 0 !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-/* Except for circular avatars */
-img.rounded-full, div.rounded-full, span.rounded-full {
-  border-radius: 50% !important;
+/* Force 2px corner radius everywhere */
+div, section, article, header, footer, nav, input, textarea, button, a, span, img {
+  border-radius: 2px !important;
 }
 
-body {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
-  background-color: #f5f5f5 !important;
-}
-.dark body {
-  background-color: #111111 !important;
+/* 4. Section & Canvas Backgrounds */
+section, main, article, .bg-surface, .bg-slate-50, .bg-slate-100, .bg-slate-100\/40, .dark\:\bg-\[\#0a0d14\] {
+  background-color: #E3D7C6 !important;
+  color: #222840 !important;
 }
 
-/* Strip text gradients */
-.text-transparent {
-  color: inherit !important;
-  -webkit-text-fill-color: inherit !important;
-  background-clip: border-box !important;
+/* 5. Fixed Top Navbar - Solid Navy Background with High Contrast Text */
+header[class*="fixed"], header {
+  background-color: #222840 !important;
+  border-bottom: 2px solid #323A5C !important;
+  color: #FFFFFF !important;
 }
 
-/* Hide typical vibecoded visual elements */
-
-/* But keep essential icons in buttons/nav if needed? Let's just hide all lucide icons */
-
-/* Hide the terminal window dots */
-.bg-rose-500, .bg-amber-500, .bg-emerald-500 {
-  background-color: transparent !important;
-  border: none !important;
+/* Navbar Brand & Logo */
+#nav-brand-logo span,
+header a span,
+header div.text-sm {
+  color: #FFFFFF !important;
 }
 
+header p {
+  color: #D6CCBA !important;
+}
+
+/* Navbar Nav Links Container */
+header nav {
+  background-color: #323A5C !important;
+  border: 1px solid #323A5C !important;
+  padding: 4px 8px !important;
+}
+
+/* Navbar Nav Links (Fixed: High Contrast White Text with Amber Yellow Hover) */
+header nav a {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
+  text-decoration: none !important;
+  padding: 6px 14px !important;
+  display: inline-block !important;
+}
+
+header nav a:hover {
+  background-color: #222840 !important;
+  color: #E3A41B !important;
+}
+
+/* Navbar Action Buttons */
+#nav-download-cv-btn {
+  background-color: #323A5C !important;
+  color: #FFFFFF !important;
+  border: 1px solid #3A4160 !important;
+  font-weight: 600 !important;
+}
+
+#nav-download-cv-btn:hover {
+  background-color: #222840 !important;
+  border-color: #E3A41B !important;
+}
+
+#nav-contact-cta {
+  background-color: #E3A41B !important;
+  color: #222840 !important;
+  border: 2px solid #E3A41B !important;
+  font-weight: 800 !important;
+}
+
+#nav-contact-cta:hover {
+  background-color: #d19515 !important;
+  border-color: #d19515 !important;
+}
+
+#nav-admin-login-btn, #nav-admin-dashboard-btn {
+  background-color: #323A5C !important;
+  color: #FFFFFF !important;
+  border: 1px solid #3A4160 !important;
+}
+
+/* 6. Hero Section Fixes */
+/* Hero Status Badge */
+#home div[class*="inline-flex items-center gap-2.5"] {
+  background-color: #F1EBDF !important;
+  border: 1px solid #B5A993 !important;
+  color: #222840 !important;
+}
+
+#home div[class*="inline-flex items-center gap-2.5"] span {
+  color: #222840 !important;
+  font-weight: 600 !important;
+}
+
+/* Hero "Hi, I'm Rose" Subhead */
+#home p.font-mono {
+  color: #222840 !important;
+  font-weight: 700 !important;
+}
+
+/* Hero Headline */
+#home h1, #home h1 span {
+  color: #222840 !important;
+}
+
+/* Hero Description */
+#home p {
+  color: #222840 !important;
+}
+
+/* Hero Tech Stack Pills */
+#home div.flex-wrap span.inline-flex {
+  background-color: #F1EBDF !important;
+  border: 1px solid #B5A993 !important;
+  color: #222840 !important;
+  font-weight: 600 !important;
+}
+
+#home div.flex-wrap span.inline-flex svg {
+  color: #222840 !important;
+}
+
+/* Hero Primary CTA Button (Fixed: Invisible Text Bug Resolved) */
+#hero-view-projects-btn {
+  background-color: #222840 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #222840 !important;
+  font-weight: 700 !important;
+  min-height: 48px !important;
+  padding: 10px 20px !important;
+}
+
+#hero-view-projects-btn:hover {
+  background-color: #323A5C !important;
+  color: #FFFFFF !important;
+}
+
+#hero-connect-btn {
+  background-color: #F1EBDF !important;
+  color: #222840 !important;
+  border: 2px solid #222840 !important;
+  font-weight: 700 !important;
+  min-height: 48px !important;
+  padding: 10px 20px !important;
+}
+
+#hero-connect-btn:hover {
+  background-color: #E3D7C6 !important;
+}
+
+#hero-cv-btn {
+  background-color: #F1EBDF !important;
+  color: #222840 !important;
+  border: 2px solid #B5A993 !important;
+  font-weight: 600 !important;
+  min-height: 48px !important;
+  padding: 10px 16px !important;
+}
+
+#hero-cv-btn:hover {
+  border-color: #222840 !important;
+}
+
+/* Hero Portrait Card & Summary Box */
+#home div.aspect-\[3\/4\],
+#home div[class*="aspect-"] {
+  border: 2px solid #222840 !important;
+  background-color: #F1EBDF !important;
+}
+
+/* 7. Card & Container Surfaces */
+.glass-panel,
+div[class*="rounded-none-none bg-[#fafafa]"],
+div[class*="bg-surface"],
+article,
+.border-slate-200,
+.border-slate-200\/80,
+.border-white\/10 {
+  background-color: #F1EBDF !important;
+  border-color: #B5A993 !important;
+  color: #222840 !important;
+}
+
+/* 8. Projects Section Fixes */
+/* Section Category Header Badges */
+div[class*="inline-flex items-center gap-1.5"] {
+  background-color: #F1EBDF !important;
+  border: 1px solid #B5A993 !important;
+  color: #222840 !important;
+}
+
+div[class*="inline-flex items-center gap-1.5"] span,
+div[class*="inline-flex items-center gap-1.5"] svg {
+  color: #222840 !important;
+  font-weight: 700 !important;
+}
+
+/* Fix: Search Input Icon Overlap in Projects */
+#projects input[type="text"] {
+  background-color: #F1EBDF !important;
+  border: 2px solid #B5A993 !important;
+  color: #222840 !important;
+  padding-left: 2.75rem !important; /* Prevents icon overlap */
+  font-size: 14px !important;
+  min-height: 44px !important;
+}
+
+#projects input[type="text"]:focus {
+  border-color: #222840 !important;
+  outline: none !important;
+}
+
+#projects input[type="text"]::placeholder {
+  color: #64748b !important;
+}
+
+/* Filter Tabs in Projects */
+#projects button {
+  background-color: #F1EBDF !important;
+  border: 1px solid #B5A993 !important;
+  color: #222840 !important;
+  font-weight: 600 !important;
+}
+
+#projects button[class*="bg-blue-600"],
+#projects button.active,
+#projects button[class*="text-white font-semibold"] {
+  background-color: #222840 !important;
+  color: #FFFFFF !important;
+  border-color: #222840 !important;
+}
+
+/* Project Action Buttons */
+#projects a[class*="bg-blue-600"],
+#projects a[class*="text-white bg-blue-600"] {
+  background-color: #222840 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #222840 !important;
+  font-weight: 700 !important;
+}
+
+#projects a[class*="bg-blue-600"]:hover {
+  background-color: #323A5C !important;
+}
+
+/* 9. Experience Section Tabs & Timeline */
+#experience button {
+  background-color: #F1EBDF !important;
+  border: 1px solid #B5A993 !important;
+  color: #222840 !important;
+  font-weight: 600 !important;
+}
+
+#experience button[class*="bg-blue-600"],
+#experience button[class*="text-white"] {
+  background-color: #222840 !important;
+  color: #FFFFFF !important;
+  border-color: #222840 !important;
+}
+
+/* Timeline Cards */
+#experience div[class*="rounded-none-none border"] {
+  background-color: #F1EBDF !important;
+  border: 1px solid #B5A993 !important;
+}
+
+/* 10. Contact Section High Contrast Enhancements */
+#contact label {
+  color: #222840 !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+#contact input,
+#contact textarea {
+  background-color: #FFFFFF !important;
+  border: 2px solid #B5A993 !important;
+  color: #222840 !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  padding: 12px 14px !important;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+  border-color: #222840 !important;
+  outline: 3px solid #222840 !important;
+  outline-offset: 1px !important;
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder {
+  color: #4a6078 !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+
+#contact button[type="submit"] {
+  background-color: #222840 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #222840 !important;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+}
+
+#contact button[type="submit"]:hover {
+  background-color: #323A5C !important;
+}
+
+/* 11. Footer Section - Solid Navy Background with High Contrast Text */
+footer {
+  background-color: #222840 !important;
+  border-top: 2px solid #323A5C !important;
+  color: #D6CCBA !important;
+}
+
+footer a, footer span, footer div {
+  color: #D6CCBA !important;
+}
+
+footer a:hover {
+  color: #FFFFFF !important;
+}
+
+/* 12. Modal Dialogs */
+div[role="dialog"],
+div.fixed.inset-0 > div[class*="bg-[#fafafa]"] {
+  background-color: #F1EBDF !important;
+  border: 2px solid #222840 !important;
+  color: #222840 !important;
+}
+
+/* 13. High Contrast Selection */
+::selection {
+  background-color: #E3A41B !important;
+  color: #222840 !important;
+}

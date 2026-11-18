@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { Download, LayoutDashboard, Menu, X, Shield, ArrowRight, Check } from 'lucide-react';
 import { downloadFileDirectly } from '../../lib/downloadHelper';
-import { ThemeToggle } from '../common/ThemeToggle';
 
 export const Navbar: React.FC = () => {
   const { settings, isAdmin, setActiveView, setIsLoginModalOpen, addToast } = usePortfolio();
@@ -43,10 +42,10 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40   ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-150 ${
         isScrolled
-          ? 'bg-[#fafafa]/90 dark:bg-[#0a0d14]/90  border-b border-slate-200/80 dark:border-white/10 py-3 '
-          : 'bg-transparent py-4'
+          ? 'bg-[#222840] border-b-2 border-[#323A5C] py-2.5'
+          : 'bg-[#222840] border-b border-[#323A5C] py-3'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -58,46 +57,41 @@ export const Navbar: React.FC = () => {
           className="flex items-center gap-3.5 group focus:outline-none"
         >
           <div className="relative flex-shrink-0">
-            {/* Ambient outer glow  */}
-            <div className="absolute -inset-0.5 rounded-none-full opacity-30 blur-[2px] group-hover:opacity-60 group-hover:blur-xs" />
-            
-            {/* Gradient Outline Ring Container (50px x 50px) */}
-            <div className="relative w-[50px] h-[50px] rounded-none-full p-[2px] group-">
-              <div className="w-full h-full rounded-none-full overflow-hidden border-2 border-white dark:border-[#0a0d14] bg-slate-900">
+            <div className="relative w-[46px] h-[46px] p-[2px]">
+              <div className="w-full h-full overflow-hidden border-2 border-white bg-[#222840]">
                 <img
                   src={settings.logoUrl || settings.avatar || settings.profileImageUrl || "/img/Soth me.jpg"}
                   alt={settings.name}
-                  className="w-full h-full object-cover object-top group-"
+                  className="w-full h-full object-cover object-top"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = '/img/Soth me.jpg';
                   }}
                 />
               </div>
             </div>
-            {/* Online Status Badge */}
-            <span className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-white dark:border-[#0a0d14] rounded-none-full" />
+            <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border border-[#222840]" />
           </div>
 
           <div>
-            <div className="text-sm font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 flex items-center gap-1.5">
+            <div className="text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
               <span>Soth Sokhomal</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-none bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono border border-blue-500/20 hidden sm:inline-block">
+              <span className="text-[10px] px-1.5 py-0.5 bg-[#323A5C] text-[#E3A41B] font-mono border border-[#3A4160] hidden sm:inline-block font-bold">
                 SE
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[170px] sm:max-w-[220px]">
+            <p className="text-[11px] text-[#D6CCBA] truncate max-w-[170px] sm:max-w-[220px]">
               Software Engineering • CamTech
             </p>
           </div>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 dark:bg-surface/60 border border-slate-200/80 dark:border-white/5 px-3 py-1.5 rounded-none-full">
+        {/* Desktop Navigation Links - High Contrast Visible Text */}
+        <nav className="hidden lg:flex items-center gap-1 bg-[#323A5C] border border-[#323A5C] px-3 py-1">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-[#fafafa] dark:hover:bg-[#fafafa]/5 rounded-none-full"
+              className="px-3 py-1.5 text-xs font-bold text-white hover:text-[#E3A41B] hover:bg-[#222840] transition-colors"
             >
               {link.name}
             </a>
@@ -106,21 +100,18 @@ export const Navbar: React.FC = () => {
 
         {/* Action Controls */}
         <div className="hidden md:flex items-center gap-2.5">
-          {/* Theme Toggle */}
-          <ThemeToggle id="nav-theme-toggle" />
-
           {/* Download CV button */}
           <button
             onClick={handleDownloadCV}
             id="nav-download-cv-btn"
             disabled={isDownloading}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-[#fafafa] dark:bg-surface-elevated hover:bg-slate-100 dark:hover:bg-[#fafafa]/10 border border-slate-200/80 dark:border-white/10 rounded-none-none group cursor-pointer active:scale-95"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#323A5C] hover:bg-[#323A5C] border border-[#323A5C] cursor-pointer"
             title="Download CV"
           >
             {isDownloading ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check className="w-3.5 h-3.5 text-emerald-400" />
             ) : (
-              <Download className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+              <Download className="w-3.5 h-3.5 text-[#E3A41B]" />
             )}
             <span>{isDownloading ? 'Downloading...' : 'Resume'}</span>
           </button>
@@ -130,16 +121,16 @@ export const Navbar: React.FC = () => {
             <button
               onClick={() => setActiveView('admin')}
               id="nav-admin-dashboard-btn"
-              className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-none-none"
+              className="flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-[#323A5C] hover:bg-[#323A5C] border border-[#323A5C]"
             >
-              <LayoutDashboard className="w-3.5 h-3.5" />
+              <LayoutDashboard className="w-3.5 h-3.5 text-[#E3A41B]" />
               <span>Admin</span>
             </button>
           ) : (
             <button
               onClick={() => setIsLoginModalOpen(true)}
               id="nav-admin-login-btn"
-              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-surface/50 border border-slate-200/80 dark:border-white/5 rounded-none-none"
+              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#D6CCBA] hover:text-white bg-[#323A5C] border border-[#323A5C]"
               title="Admin Portal Login"
             >
               <Shield className="w-3.5 h-3.5" />
@@ -151,94 +142,55 @@ export const Navbar: React.FC = () => {
           <a
             href="#contact"
             id="nav-contact-cta"
-            className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-none-none cursor-pointer active:scale-95"
+            className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-extrabold text-[#222840] bg-[#E3A41B] hover:bg-[#d69614] border border-[#E3A41B] cursor-pointer"
           >
             <span>Let's Work Together</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {/* Mobile Controls (Hamburger + Theme) */}
-        <div className="flex md:hidden items-center gap-2">
-          <ThemeToggle variant="compact" id="mobile-theme-toggle" />
+        {/* Mobile Controls (Hamburger) */}
+        <div className="flex lg:hidden items-center gap-2">
           <button
             onClick={handleDownloadCV}
-            className="p-2 text-slate-700 dark:text-slate-300 bg-[#fafafa] dark:bg-surface rounded-none-none border border-slate-200/80 dark:border-white/10 active:scale-95 min-h-[40px] min-w-[40px] flex items-center justify-center"
+            className="p-2 text-white bg-[#323A5C] border border-[#323A5C] min-h-[40px] min-w-[40px] flex items-center justify-center"
             title="Download CV"
           >
-            <Download className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <Download className="w-4 h-4 text-[#E3A41B]" />
           </button>
+
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            id="nav-mobile-toggle-btn"
-            className="p-2 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white bg-[#fafafa] dark:bg-surface rounded-none-none border border-slate-200/80 dark:border-white/10 min-h-[40px] min-w-[40px] flex items-center justify-center"
-            aria-label="Toggle Menu"
+            className="p-2 text-white bg-[#323A5C] border border-[#323A5C] min-h-[40px] min-w-[40px] flex items-center justify-center"
+            aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
           </button>
         </div>
+
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#fafafa]/95 dark:bg-[#0a0d14]/98 border-b border-slate-200/80 dark:border-white/10 px-4 pt-3 pb-6 space-y-3 slide-in-">
-          <div className="flex flex-col space-y-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#fafafa]/5 rounded-none-none min-h-[44px] flex items-center"
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
-
-          <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-col gap-2">
+        <div className="lg:hidden bg-[#222840] border-b-2 border-[#323A5C] px-4 py-4 space-y-2 animate-ux-mobile-menu">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 text-sm font-bold text-white hover:text-[#E3A41B] hover:bg-[#323A5C]"
+            >
+              {link.name}
+            </a>
+          ))}
+          <div className="pt-3 border-t border-[#323A5C] flex flex-col gap-2">
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 py-3 text-xs font-bold text-white bg-blue-600 rounded-none-none min-h-[44px]"
+              className="w-full text-center py-2 text-xs font-bold text-[#222840] bg-[#E3A41B]"
             >
-              <span>Let's Work Together</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              Let's Work Together
             </a>
-
-            <button
-              onClick={(e) => {
-                setMobileMenuOpen(false);
-                handleDownloadCV(e);
-              }}
-              className="flex items-center justify-center gap-2 py-2.5 text-xs font-medium text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-surface-elevated border border-slate-200 dark:border-white/10 rounded-none-none active:scale-95 min-h-[44px]"
-            >
-              <Download className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <span>Download CV (PDF)</span>
-            </button>
-
-            {isAdmin ? (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setActiveView('admin');
-                }}
-                className="flex items-center justify-center gap-2 py-2.5 text-xs font-semibold text-white bg-slate-900 dark:bg-surface-elevated rounded-none-none min-h-[44px]"
-              >
-                <LayoutDashboard className="w-4 h-4" />
-                <span>Open Admin Dashboard</span>
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setIsLoginModalOpen(true);
-                }}
-                className="flex items-center justify-center gap-2 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-surface border border-slate-200 dark:border-white/5 rounded-none-none min-h-[44px]"
-              >
-                <Shield className="w-3.5 h-3.5" />
-                <span>Admin Login</span>
-              </button>
-            )}
           </div>
         </div>
       )}

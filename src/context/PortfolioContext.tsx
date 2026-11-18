@@ -38,6 +38,8 @@ interface PortfolioContextType {
   setSelectedProject: (p: Project | null) => void;
   isLoginModalOpen: boolean;
   setIsLoginModalOpen: (open: boolean) => void;
+  legalModal: 'privacy' | 'terms' | null;
+  setLegalModal: (val: 'privacy' | 'terms' | null) => void;
 
   // Admin Auth
   isAdmin: boolean;
@@ -102,6 +104,7 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
 
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
+  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
 
   const [isAdmin, setIsAdmin] = useState<boolean>(() => {
     return Boolean(localStorage.getItem('admin_token'));
@@ -493,6 +496,8 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
         setSelectedProject,
         isLoginModalOpen,
         setIsLoginModalOpen,
+        legalModal,
+        setLegalModal,
         isAdmin,
         adminToken,
         loginAdmin,

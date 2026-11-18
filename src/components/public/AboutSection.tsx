@@ -1,5 +1,4 @@
 import React from 'react';
-import { usePortfolio } from '../../context/PortfolioContext';
 import { 
   Code2, 
   Layout, 
@@ -8,48 +7,43 @@ import {
   Search, 
   Users2, 
   ArrowRight, 
-  GraduationCap, 
-  Award, 
-  CheckCircle2, 
-  Sparkles 
+  GraduationCap
 } from 'lucide-react';
 
 export const AboutSection: React.FC = () => {
-  const { settings } = usePortfolio();
-
   const focusAreas = [
     {
-      icon: <Code2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
+      icon: <Code2 className="w-5 h-5" style={{ color: '#E3A41B' }} />,
       title: 'Software Engineering',
       description: 'Building reliable and maintainable software with clean code, SOLID principles, modular architecture, and Agile practices.',
       tag: 'Architecture'
     },
     {
-      icon: <Layout className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
+      icon: <Layout className="w-5 h-5" style={{ color: '#E3A41B' }} />,
       title: 'Web Development',
       description: 'Developing full-stack applications with React, Next.js, TypeScript, Node.js, and RESTful APIs.',
       tag: 'Full-Stack'
     },
     {
-      icon: <Palette className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />,
+      icon: <Palette className="w-5 h-5" style={{ color: '#E3A41B' }} />,
       title: 'UX/UI Design',
       description: 'Creating intuitive interfaces in Figma with strong visual hierarchy, consistency, and accessibility.',
       tag: 'User Experience'
     },
     {
-      icon: <BrainCircuit className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
-      title: 'AI / Machine Learning',
+      icon: <BrainCircuit className="w-5 h-5" style={{ color: '#E3A41B' }} />,
+      title: 'AI & Machine Learning',
       description: 'Applying NLP, computer vision, Dialogflow, OpenCV, and Python to practical software projects.',
       tag: 'Intelligent Systems'
     },
     {
-      icon: <Search className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
+      icon: <Search className="w-5 h-5" style={{ color: '#E3A41B' }} />,
       title: 'Research & Innovation',
       description: 'Exploring emerging technologies and developing solutions for real-world challenges, including sustainable and flood-management technology.',
       tag: 'Applied Research'
     },
     {
-      icon: <Users2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
+      icon: <Users2 className="w-5 h-5" style={{ color: '#E3A41B' }} />,
       title: 'Leadership & Community',
       description: 'Contributing to STEM communities through mentorship, youth engagement, and regional initiatives.',
       tag: 'Community & Mentorship'
@@ -57,14 +51,27 @@ export const AboutSection: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-20 md:py-28 relative bg-slate-100/40 dark:bg-surface/20 border-t border-slate-200/80 dark:border-white/5">
+    <section 
+      id="about" 
+      className="py-20 md:py-28 relative border-t"
+      style={{ backgroundColor: '#E3D7C6', borderColor: '#B5A993' }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header Badge */}
-        <div className="flex items-center gap-2 mb-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none-none bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold uppercase tracking-wider border border-blue-500/20">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>Profile & Core Disciplines</span>
+        <div className="flex items-center gap-2 mb-4">
+          <div 
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 border"
+            style={{
+              backgroundColor: '#F1EBDF',
+              borderColor: '#B5A993',
+              color: '#222840',
+              borderRadius: '2px',
+              fontFamily: "'Atkinson Hyperlegible', sans-serif"
+            }}
+          >
+            <GraduationCap className="w-4 h-4" style={{ color: '#E3A41B' }} />
+            <span className="text-xs font-bold">Profile &amp; Core Disciplines</span>
           </div>
         </div>
 
@@ -73,13 +80,23 @@ export const AboutSection: React.FC = () => {
           
           {/* Left Column: Personal Story & Value Proposition */}
           <div className="lg:col-span-5 space-y-6">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h2 
+              className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight"
+              style={{ color: '#222840', fontFamily: "'Besley', Georgia, serif" }}
+            >
               Software Engineering Student | Researcher | AI &amp; Full-Stack Developer
             </h2>
 
-            <div className="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+            <div 
+              className="space-y-4 text-base sm:text-lg leading-relaxed font-normal"
+              style={{ 
+                color: '#222840', 
+                fontFamily: "'Atkinson Hyperlegible', sans-serif",
+                lineHeight: 1.65 
+              }}
+            >
               <p>
-                I'm <span className="font-semibold text-slate-900 dark:text-white">Soth Vannak RothChansokhomal (Rose)</span>, a Software Engineering student at <span className="font-semibold text-blue-600 dark:text-cyan-400">CamTech University</span> in Phnom Penh, Cambodia.
+                I'm <span className="font-bold" style={{ color: '#222840' }}>Soth Vannak RothChansokhomal (Rose)</span>, a Software Engineering student at <span className="font-bold" style={{ color: '#222840' }}>CamTech University</span> in Phnom Penh, Cambodia.
               </p>
               <p>
                 I'm passionate about building reliable, user-focused software across backend development, web applications, UI/UX, and artificial intelligence. I enjoy breaking down complex problems and turning them into practical, intuitive solutions.
@@ -90,14 +107,51 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* Key Quick Highlights */}
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="p-3.5 rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10">
-                <div className="text-2xl font-extrabold text-blue-600 dark:text-blue-400">CamTech</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Software Engineering (75% Scholarship)</div>
+            <div className="grid grid-cols-2 gap-3.5 pt-2">
+              <div 
+                className="p-4 border"
+                style={{
+                  backgroundColor: '#F1EBDF',
+                  borderColor: '#B5A993',
+                  borderRadius: '2px',
+                  borderWidth: '2px'
+                }}
+              >
+                <div 
+                  className="text-2xl font-extrabold tracking-tight"
+                  style={{ color: '#222840', fontFamily: "'Besley', Georgia, serif" }}
+                >
+                  CamTech
+                </div>
+                <div 
+                  className="text-xs font-semibold mt-1"
+                  style={{ color: '#3A4160', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                >
+                  Software Engineering (75% Scholarship)
+                </div>
               </div>
-              <div className="p-3.5 rounded-none-none bg-[#fafafa] dark:bg-surface border border-slate-200/80 dark:border-white/10">
-                <div className="text-2xl font-extrabold text-amber-500 dark:text-amber-400">Scrum Master</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Certified Agile Coach (London, UK)</div>
+
+              <div 
+                className="p-4 border"
+                style={{
+                  backgroundColor: '#F1EBDF',
+                  borderColor: '#B5A993',
+                  borderRadius: '2px',
+                  borderWidth: '2px'
+                }}
+              >
+                <div 
+                  className="text-2xl font-extrabold tracking-tight"
+                  style={{ color: '#E3A41B', fontFamily: "'Besley', Georgia, serif" }}
+                >
+                  Scrum Master
+                </div>
+                <div 
+                  className="text-xs font-semibold mt-1"
+                  style={{ color: '#3A4160', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}
+                >
+                  Certified Agile Coach (London, UK)
+                </div>
               </div>
             </div>
 
@@ -106,10 +160,26 @@ export const AboutSection: React.FC = () => {
               <a
                 href="#experience"
                 id="about-more-journey-btn"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200 bg-[#fafafa] dark:bg-surface-elevated hover:bg-slate-50 dark:hover:bg-[#fafafa]/10 border border-slate-200/80 dark:border-white/10 rounded-none-none group"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-base font-bold transition-colors border cursor-pointer"
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  borderColor: '#222840',
+                  color: '#222840',
+                  borderRadius: '2px',
+                  borderWidth: '2px',
+                  fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = '#222840';
+                  e.currentTarget.style.color = '#FFFFFF';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = '#FFFFFF';
+                  e.currentTarget.style.color = '#222840';
+                }}
               >
-                <span>Explore My Education & Experience</span>
-                <ArrowRight className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 group-hover:translate-x-1" />
+                <span>Explore My Education &amp; Experience</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -119,39 +189,69 @@ export const AboutSection: React.FC = () => {
             {focusAreas.map((area, index) => (
               <div
                 key={index}
-                className="glass-panel p-5 rounded-none-none border border-slate-200/90 dark:border-white/10 hover:border-blue-500/40 dark:hover:border-blue-500/40 flex flex-col justify-between group"
+                className="p-5 border flex flex-col justify-between transition-colors"
+                style={{
+                  backgroundColor: '#F1EBDF',
+                  borderColor: '#B5A993',
+                  borderRadius: '2px',
+                  borderWidth: '2px'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = '#222840';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = '#B5A993';
+                }}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="p-2 rounded-none-none bg-slate-100 dark:bg-surface-elevated border border-slate-200/80 dark:border-white/10 group-">
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <div 
+                      className="p-2.5 border"
+                      style={{
+                        backgroundColor: '#222840',
+                        borderColor: '#222840',
+                        borderRadius: '2px'
+                      }}
+                    >
                       {area.icon}
                     </div>
-                    <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-none bg-slate-100 dark:bg-surface text-slate-600 dark:text-slate-400 border border-slate-200/60 dark:border-white/5">
+                    <span 
+                      className="text-xs font-bold px-2.5 py-1 border"
+                      style={{
+                        backgroundColor: '#E3D7C6',
+                        borderColor: '#B5A993',
+                        color: '#222840',
+                        borderRadius: '2px',
+                        fontFamily: "'Atkinson Hyperlegible', sans-serif"
+                      }}
+                    >
                       {area.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight mb-1.5 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                  <h3 
+                    className="text-lg font-bold tracking-tight mb-2"
+                    style={{ color: '#222840', fontFamily: "'Besley', Georgia, serif" }}
+                  >
                     {area.title}
                   </h3>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p 
+                    className="text-sm leading-relaxed"
+                    style={{ 
+                      color: '#222840', 
+                      fontFamily: "'Atkinson Hyperlegible', sans-serif",
+                      lineHeight: 1.6 
+                    }}
+                  >
                     {area.description}
                   </p>
-                </div>
-
-                <div className="mt-4 pt-2.5 border-t border-slate-200/60 dark:border-white/5 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
-                  <span className="flex items-center gap-1 font-mono">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                    Core Skill
-                  </span>
                 </div>
               </div>
             ))}
           </div>
 
         </div>
-
       </div>
     </section>
   );
