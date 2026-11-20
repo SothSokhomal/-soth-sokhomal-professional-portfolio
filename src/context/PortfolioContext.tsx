@@ -174,16 +174,16 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
     refreshData();
   }, [isAdmin]);
 
-  // Dynamic Favicon & Page Title synchronization with settings (Circle crop & transparent background)
+  // Dynamic Favicon & Page Title synchronization with settings (Deferred to idle time)
   useEffect(() => {
-    if (settings) {
-      const activeIconUrl = settings.logoUrl || settings.profileImageUrl || settings.avatar || '/img/Soth%20vannak%20rothchansokhomal.jpg';
-      
-      if (settings.name) {
-        document.title = `${settings.name} | ${settings.title || 'Software Engineering Student & Developer'}`;
-      }
+    if (!settings) return;
+    
+    if (settings.name) {
+      document.title = `${settings.name} | ${settings.title || 'Software Engineering Student & Developer'}`;
+    }
 
-      // Convert image to transparent circle with professional outer  outline ring
+    const timer = setTimeout(() => {
+      const activeIconUrl = settings.logoUrl || settings.profileImageUrl || settings.avatar || '/img/Soth%20vannak%20rothchansokhomal.jpg';
       const img = new Image();
       img.crossOrigin = 'Anonymous';
       img.onload = () => {
@@ -199,27 +199,19 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
             const ringRadius = size / 2 - 5;
             const innerRadius = ringRadius - 3;
 
-            // Draw outer  glow
-            ctx.shadowColor = 'rgba(37, 99, 235, 0.4)';
-            ctx.shadowBlur = 6;
-            ctx.shadowOffsetX = 0;
-            ctx.shadowOffsetY = 1;
-
-            // Draw outer brand stroke ring
+            // Draw outer brand stroke ring with Deep Navy
             ctx.beginPath();
             ctx.arc(centerX, centerY, ringRadius, 0, Math.PI * 2);
-            ctx.strokeStyle = '#2563eb';
+            ctx.strokeStyle = '#222840';
             ctx.lineWidth = 4;
             ctx.stroke();
 
             // Clip inner circle concentric to outer ring
-            ctx.shadowColor = 'transparent';
             ctx.beginPath();
             ctx.arc(centerX, centerY, innerRadius, 0, Math.PI * 2);
             ctx.closePath();
             ctx.clip();
 
-            // Calculate 1:1 aspect cover crop centered on portrait headshot
             const imgRatio = img.width / img.height;
             let srcX = 0;
             let srcY = 0;
@@ -231,7 +223,7 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
               srcX = (img.width - img.height) / 2;
             } else if (imgRatio < 1) {
               srcH = img.width;
-              srcY = (img.height - img.width) * 0.1; // 10% top shift for headshots
+              srcY = (img.height - img.width) * 0.1;
             }
 
             ctx.drawImage(
@@ -252,35 +244,16 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
               favicon.href = circleDataUrl;
               favicon.type = 'image/png';
             });
-            return;
           }
-        } catch (e) {
-          // Fallback if canvas is tainted by CORS
+        } catch {
+          // Keep static SVG favicon fallback on error
         }
-
-        const svgDataUrl = `data:image/svg+xml,${encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#2563eb" stroke-width="4"/><clipPath id="c"><circle cx="50" cy="50" r="45"/></clipPath><image href="${activeIconUrl}" width="100" height="100" clip-path="url(#c)"/></svg>`
-        )}`;
-
-        const favicons = document.querySelectorAll<HTMLLinkElement>("link[rel*='icon'], link[rel='apple-touch-icon']");
-        favicons.forEach((favicon) => {
-          favicon.href = svgDataUrl;
-          favicon.type = 'image/svg+xml';
-        });
-      };
-      img.onerror = () => {
-        const svgDataUrl = `data:image/svg+xml,${encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><clipPath id="c"><circle cx="50" cy="50" r="50"/></clipPath><image href="${activeIconUrl}" width="100" height="100" clip-path="url(#c)"/></svg>`
-        )}`;
-        const favicons = document.querySelectorAll<HTMLLinkElement>("link[rel*='icon'], link[rel='apple-touch-icon']");
-        favicons.forEach((favicon) => {
-          favicon.href = svgDataUrl;
-          favicon.type = 'image/svg+xml';
-        });
       };
       img.src = activeIconUrl;
-    }
-  }, [settings]);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, [settings?.name, settings?.title, settings?.logoUrl, settings?.profileImageUrl, settings?.avatar]);
 
   const loginAdmin = async (email: string, pin: string): Promise<boolean> => {
     try {

@@ -19,15 +19,15 @@ export const personalInfo: PersonalInfo = {
   phone: "085 257 728",
   email: "soth.vannakrothchansokhomal@gmail.com",
   github: "https://github.com/SothSokhomal",
-  portfolio: "https://sothsokhomal.github.io/SothSokhomal_portfolio/",
+  portfolio: "https://www.sothsokhomal.com",
   linkedin: "https://www.linkedin.com/in/sothvannakrothchansokhomal/",
   instagram: "https://www.instagram.com/soth.vannakrothchansokhomal/",
   facebook: "https://www.facebook.com/rose.555901",
   avatar: "/img/Soth vannak rothchansokhomal.jpg",
   profileImageUrl: "/img/Soth vannak rothchansokhomal.jpg",
   logoUrl: "/img/Soth vannak rothchansokhomal.jpg",
-  resumePdf: "/assets/Soth_vannakrothchansokhomal_Software_Developer_Intern_CV (2)-CVMEqzI6.pdf",
-  resumeUrl: "/assets/Soth_vannakrothchansokhomal_Software_Developer_Intern_CV (2)-CVMEqzI6.pdf",
+  resumePdf: "/Soth_Vannak_Rothchansokhomal_CV.pdf",
+  resumeUrl: "/Soth_Vannak_Rothchansokhomal_CV.pdf",
   showEarthIcon: true,
   status: "Available for Work",
   bio: "Motivated Software Engineering student at CamTech with hands-on experience developing modern web applications using React, Next.js, Node.js, TypeScript, and REST APIs. Passionate about building high-performance software solutions, sleek user interfaces, and scalable backend architecture."
@@ -290,7 +290,7 @@ export const certificatesData: CertificateItem[] = [
     year: "Jun 2026",
     credentialId: "1006580",
     link: "https://www.linkedin.com/in/sothvannakrothchansokhomal/",
-    file: "/assets/Soth Vannak Rothchansokhomal - Scrum Master Certification - Certificate-CzwIquFo.pdf"
+    file: "/scrum_certificate.pdf"
   },
   { name: "UX/UI Design Short Course", provider: "Future.Bit Academy", year: "2025" },
   { name: "Introduction to Dynamic Web Development (HTML, CSS, JS)", provider: "Champion Coders", year: "2024" },

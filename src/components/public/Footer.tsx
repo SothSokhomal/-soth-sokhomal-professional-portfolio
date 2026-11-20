@@ -18,11 +18,11 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
           <div className="w-8 h-8 overflow-hidden bg-[#323A5C] shrink-0 border border-[#3A4160]">
             <img
-              src={settings.avatar || "/profile.jpg"}
+              src={settings.avatar || "/img/Soth vannak rothchansokhomal.jpg"}
               alt={settings.name}
               className="w-full h-full object-cover object-top"
               onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = '/profile.jpg';
+                (e.currentTarget as HTMLImageElement).src = '/img/Soth vannak rothchansokhomal.jpg';
               }}
             />
           </div>

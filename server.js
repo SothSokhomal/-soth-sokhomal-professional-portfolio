@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
@@ -201,12 +202,12 @@ const initialProfileSettings = {
   phone: '085 257 728',
   email: 'soth.vannakrothchansokhomal@gmail.com',
   github: 'https://github.com/SothSokhomal',
-  portfolio: 'https://sothsokhomal.github.io/SothSokhomal_portfolio/',
+  portfolio: 'https://www.sothsokhomal.com',
   linkedin: 'https://www.linkedin.com/in/sothvannakrothchansokhomal/',
   instagram: 'https://www.instagram.com/soth.vannakrothchansokhomal/',
   facebook: 'https://www.facebook.com/rose.555901',
   avatar: '/img/Soth vannak rothchansokhomal.jpg',
-  resumePdf: '/assets/Soth_vannakrothchansokhomal_Software_Developer_Intern_CV (2)-CVMEqzI6.pdf',
+  resumePdf: '/Soth_Vannak_Rothchansokhomal_CV.pdf',
   bio: 'Motivated Software Engineering student at CamTech with hands-on experience developing modern web applications using React, Next.js, Node.js, TypeScript, and REST APIs. Passionate about building high-performance software solutions, sleek user interfaces, and scalable backend architecture.',
   telegramBotToken: '8813428550:AAFn1Mv4db6VlG2t0OVOESu6DNzDbuIYAi0',
   telegramChatId: '898931427',
@@ -290,6 +291,7 @@ async function uploadBase64ToGridFS(base64Payload, defaultFilename = 'file.bin',
 }
 
 // Express Middleware
+app.use(compression()); // Gzip/Deflate compression for fast loading
 app.use(helmet({ contentSecurityPolicy: false })); // CSP false to avoid breaking Vite inline scripts easily
 app.use(cors({ 
   origin: ['http://localhost:5173', 'http://localhost:3000', 'https://sothsokhomal.com', 'https://www.sothsokhomal.com'], 
@@ -336,10 +338,18 @@ const authMiddleware = (req, res, next) => {
   }
 };
 
-// Serve static assets from public directory
+// Serve static assets from public directory with browser cache
 const publicPath = path.join(__dirname, 'public');
 const distPath = path.join(__dirname, 'dist');
-app.use(express.static(publicPath));
+app.use(express.static(publicPath, { maxAge: '1d', etag: true }));
+
+// Canonical 301 redirects for deduplicated files
+app.get(['/avatar.jpg', '/profile.jpg', '/soth_profile.jpg'], (req, res) => {
+  res.redirect(301, '/img/Soth%20vannak%20rothchansokhomal.jpg');
+});
+app.get('/cv.pdf', (req, res) => {
+  res.redirect(301, '/api/download-cv');
+});
 
 // Notification Service: Telegram Bot
 let cachedBotUsername = '';
@@ -980,7 +990,7 @@ app.get('/api/settings', async (req, res) => {
       ...settings,
       profileImageUrl: settings.profileImageUrl || settings.avatar || '/img/Soth vannak rothchansokhomal.jpg',
       logoUrl: settings.logoUrl || settings.avatar || '/img/Soth vannak rothchansokhomal.jpg',
-      resumeUrl: settings.resumeUrl || settings.resumePdf || '/assets/Soth_vannakrothchansokhomal_Software_Developer_Intern_CV (2)-CVMEqzI6.pdf',
+      resumeUrl: settings.resumeUrl || settings.resumePdf || '/Soth_Vannak_Rothchansokhomal_CV.pdf',
       showEarthIcon: settings.showEarthIcon !== false,
       status: settings.status || 'Available for Work',
     };
@@ -1065,7 +1075,7 @@ app.put('/api/settings', authMiddleware, validate(SettingsSchema), async (req, r
       ...savedSettings,
       profileImageUrl: savedSettings.profileImageUrl || savedSettings.avatar || '/img/Soth vannak rothchansokhomal.jpg',
       logoUrl: savedSettings.logoUrl || savedSettings.avatar || '/img/Soth vannak rothchansokhomal.jpg',
-      resumeUrl: savedSettings.resumeUrl || savedSettings.resumePdf || '/assets/Soth_vannakrothchansokhomal_Software_Developer_Intern_CV (2)-CVMEqzI6.pdf',
+      resumeUrl: savedSettings.resumeUrl || savedSettings.resumePdf || '/Soth_Vannak_Rothchansokhomal_CV.pdf',
       showEarthIcon: savedSettings.showEarthIcon !== false,
       status: savedSettings.status || 'Available for Work',
     };
@@ -1162,7 +1172,6 @@ app.get('/api/download-cv', async (req, res) => {
       resumePath && path.join(__dirname, resumePath.replace(/^\//, '')),
       path.join(__dirname, 'public', 'Soth_Vannak_Rothchansokhomal_CV.pdf'),
       path.join(__dirname, 'dist', 'Soth_Vannak_Rothchansokhomal_CV.pdf'),
-      path.join(__dirname, 'assets', 'Soth_vannakrothchansokhomal_Software_Developer_Intern_CV (2)-CVMEqzI6.pdf'),
     ].filter(Boolean);
 
     for (const filePath of candidatePaths) {
@@ -1187,7 +1196,6 @@ app.get('/api/download-cv', async (req, res) => {
 app.get('/api/download-scrum-certificate', (req, res) => {
   const candidatePaths = [
     path.join(__dirname, 'public', 'scrum_certificate.pdf'),
-    path.join(__dirname, 'assets', 'Soth Vannak Rothchansokhomal - Scrum Master Certification - Certificate-CzwIquFo.pdf'),
     path.join(__dirname, 'dist', 'scrum_certificate.pdf'),
   ];
 
@@ -1536,9 +1544,19 @@ app.delete('/api/languages/:id', authMiddleware, async (req, res) => {
 // SPA Fallback and Vite Dev Middleware setup
 if (process.env.NODE_ENV === 'production') {
   if (fs.existsSync(distPath)) {
-    app.use(express.static(distPath));
+    // 1-year immutable cache for hashed Vite bundles in /assets
+    app.use('/assets', express.static(path.join(distPath, 'assets'), {
+      maxAge: '1y',
+      immutable: true,
+    }));
+    // Standard static cache for root dist files
+    app.use(express.static(distPath, {
+      maxAge: '1h',
+      etag: true,
+    }));
   }
   app.get('*', (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache');
     if (fs.existsSync(path.join(distPath, 'index.html'))) {
       return res.sendFile(path.join(distPath, 'index.html'));
     }

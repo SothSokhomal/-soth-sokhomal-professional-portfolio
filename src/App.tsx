@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense } from 'react';
 import { usePortfolio, PortfolioProvider } from './context/PortfolioContext';
 import { ThemeProvider } from './components/common/ThemeProvider';
 import { Navbar } from './components/public/Navbar';
@@ -14,54 +14,27 @@ import { ProjectDetailModal } from './components/public/ProjectDetailModal';
 import { LegalModal } from './components/public/LegalModal';
 import { ToastContainer } from './components/common/ToastContainer';
 import { AdminLoginModal } from './components/admin/AdminLoginModal';
-import { AdminDashboard } from './components/admin/AdminDashboard';
+
+// Code-split heavy admin dashboard so portfolio visitors don't download admin code
+const AdminDashboard = React.lazy(() =>
+  import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
 
 const MainLayout: React.FC = () => {
   const { activeView } = usePortfolio();
 
-  // UX/UI Scroll Reveal Observer (Doherty Threshold & Progressive Disclosure)
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const sections = document.querySelectorAll('main > section');
-    sections.forEach((sec, idx) => {
-      // Keep hero immediately visible without transition
-      if (idx === 0 || sec.id === 'home') {
-        sec.classList.add('section-visible');
-        return;
-      }
-      sec.classList.add('section-reveal');
-    });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('section-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: '0px 0px -40px 0px',
-      }
-    );
-
-    sections.forEach((sec, idx) => {
-      if (idx !== 0 && sec.id !== 'home') {
-        observer.observe(sec);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   if (activeView === 'admin') {
     return (
       <div className="min-h-screen bg-slate-100 text-slate-900">
-        <AdminDashboard />
+        <Suspense
+          fallback={
+            <div className="min-h-screen flex items-center justify-center font-bold text-slate-700">
+              Loading Admin Dashboard...
+            </div>
+          }
+        >
+          <AdminDashboard />
+        </Suspense>
         <ToastContainer />
       </div>
     );
@@ -69,11 +42,11 @@ const MainLayout: React.FC = () => {
 
   return (
     <div
-      className="min-h-screen w-full max-w-full overflow-x-hidden relative"
+      className="min-h-screen w-full relative"
       style={{ backgroundColor: '#E3D7C6', color: '#222840' }}
     >
       <Navbar />
-      <main className="w-full max-w-full overflow-x-hidden">
+      <main className="w-full">
         <Hero />
         <AboutSection />
         <ProjectsBento />

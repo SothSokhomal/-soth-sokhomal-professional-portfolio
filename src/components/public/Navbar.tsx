@@ -23,12 +23,32 @@ export const Navbar: React.FC = () => {
   };
 
   useEffect(() => {
+    let lastScrolled = window.scrollY > 20;
+    setIsScrolled(lastScrolled);
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const scrolled = window.scrollY > 20;
+      if (scrolled !== lastScrolled) {
+        lastScrolled = scrolled;
+        setIsScrolled(scrolled);
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      setMobileMenuOpen(false);
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.pushState(null, '', href);
+      }
+    }
+  };
 
   const navLinks = [
     { name: 'Home', href: '#home' },
@@ -54,17 +74,18 @@ export const Navbar: React.FC = () => {
         <a
           href="#home"
           id="nav-brand-logo"
-          className="flex items-center gap-3.5 group focus:outline-none"
+          onClick={(e) => handleNavClick(e, '#home')}
+          className="flex items-center gap-3.5 group focus:outline-none cursor-pointer"
         >
           <div className="relative flex-shrink-0">
             <div className="relative w-[46px] h-[46px] p-[2px]">
               <div className="w-full h-full overflow-hidden border-2 border-white bg-[#222840]">
                 <img
-                  src={settings.logoUrl || settings.avatar || settings.profileImageUrl || "/img/Soth me.jpg"}
+                  src={settings.logoUrl || settings.avatar || settings.profileImageUrl || "/img/Soth vannak rothchansokhomal.jpg"}
                   alt={settings.name}
                   className="w-full h-full object-cover object-top"
                   onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = '/img/Soth me.jpg';
+                    (e.currentTarget as HTMLImageElement).src = '/img/Soth vannak rothchansokhomal.jpg';
                   }}
                 />
               </div>
@@ -91,7 +112,8 @@ export const Navbar: React.FC = () => {
             <a
               key={link.name}
               href={link.href}
-              className="px-3 py-1.5 text-xs font-bold text-white hover:text-[#E3A41B] hover:bg-[#222840] transition-colors"
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="px-3 py-1.5 text-xs font-bold text-white hover:text-[#E3A41B] hover:bg-[#222840] transition-colors cursor-pointer"
             >
               {link.name}
             </a>
@@ -177,8 +199,8 @@ export const Navbar: React.FC = () => {
             <a
               key={link.name}
               href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 text-sm font-bold text-white hover:text-[#E3A41B] hover:bg-[#323A5C]"
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="block px-3 py-2 text-sm font-bold text-white hover:text-[#E3A41B] hover:bg-[#323A5C] cursor-pointer"
             >
               {link.name}
             </a>
@@ -186,8 +208,8 @@ export const Navbar: React.FC = () => {
           <div className="pt-3 border-t border-[#323A5C] flex flex-col gap-2">
             <a
               href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2 text-xs font-bold text-[#222840] bg-[#E3A41B]"
+              onClick={(e) => handleNavClick(e, '#contact')}
+              className="w-full text-center py-2 text-xs font-bold text-[#222840] bg-[#E3A41B] cursor-pointer"
             >
               Let's Work Together
             </a>
