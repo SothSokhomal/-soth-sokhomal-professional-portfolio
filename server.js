@@ -293,9 +293,29 @@ async function uploadBase64ToGridFS(base64Payload, defaultFilename = 'file.bin',
 // Express Middleware
 app.use(compression()); // Gzip/Deflate compression for fast loading
 app.use(helmet({ contentSecurityPolicy: false })); // CSP false to avoid breaking Vite inline scripts easily
-app.use(cors({ 
-  origin: ['http://localhost:5173', 'http://localhost:3000', 'https://sothsokhomal.com', 'https://www.sothsokhomal.com'], 
-  credentials: true 
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'http://localhost:8080',
+  'https://sothsokhomal.com',
+  'https://www.sothsokhomal.com',
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+    if (
+      allowedOrigins.includes(origin) ||
+      /^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(origin) ||
+      /^https:\/\/[a-zA-Z0-9-]+\.onrender\.com$/.test(origin)
+    ) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked origin: ${origin}`));
+  },
+  credentials: true,
 }));
 app.use(cookieParser());
 app.use(express.json({ limit: '50mb' }));
@@ -656,6 +676,21 @@ app.get('/api/stats', async (req, res) => {
   }
 });
 
+const getSessionCookieOptions = (req) => {
+  const isHttps =
+    process.env.NODE_ENV === 'production' ||
+    Boolean(process.env.RENDER) ||
+    req.secure ||
+    req.headers['x-forwarded-proto'] === 'https';
+
+  return {
+    httpOnly: true,
+    secure: isHttps,
+    sameSite: 'strict',
+    maxAge: 2 * 60 * 60 * 1000, // 2 hours
+  };
+};
+
 // Admin Authentication
 app.post('/api/auth/login', loginLimiter, async (req, res) => {
   try {
@@ -682,12 +717,7 @@ app.post('/api/auth/login', loginLimiter, async (req, res) => {
     if (emailMatch && pinMatch) {
       const token = jwt.sign({ role: 'admin', email }, hash, { expiresIn: '2h' });
       
-      res.cookie('admin_session', token, {
-        httpOnly: true,
-        secure: true, // Secure cookie for HTTPS
-        sameSite: 'strict',
-        maxAge: 2 * 60 * 60 * 1000 // 2 hours
-      });
+      res.cookie('admin_session', token, getSessionCookieOptions(req));
 
       return res.json({
         success: true,
@@ -711,7 +741,8 @@ app.post('/api/auth/login', loginLimiter, async (req, res) => {
 });
 
 app.post('/api/auth/logout', (req, res) => {
-  res.clearCookie('admin_session');
+  const { maxAge, ...clearOpts } = getSessionCookieOptions(req);
+  res.clearCookie('admin_session', clearOpts);
   res.json({ success: true });
 });
 
@@ -1635,28 +1666,29 @@ async function startServer() {
     console.log(`[Resend Integration] API Key: ${Boolean(process.env.RESEND_API_KEY)}`);
   });
 
-  // Also bind to 8080 and 3000 so both localhost:8080 and localhost:3000 always connect
-  [8080, 3000].forEach((extraPort) => {
-    if (extraPort !== PORT) {
-      try {
-        const extraServer = http.createServer(app);
-        extraServer.listen(extraPort, '0.0.0.0', () => {
-          console.log(`[Senior Portfolio & CMS Server] Also available on http://0.0.0.0:${extraPort}`);
-        }).on('error', () => {});
-      } catch (e) {}
-    }
-  });
+  // Only bind extra local dev ports and self-signed HTTPS outside Render/production
+  if (process.env.NODE_ENV !== 'production' && !process.env.RENDER) {
+    [8080, 3000].forEach((extraPort) => {
+      if (extraPort !== PORT) {
+        try {
+          const extraServer = http.createServer(app);
+          extraServer.listen(extraPort, '0.0.0.0', () => {
+            console.log(`[Senior Portfolio & CMS Server] Also available on http://0.0.0.0:${extraPort}`);
+          }).on('error', () => {});
+        } catch (e) {}
+      }
+    });
 
-  // Start HTTPS Server if SSL certs available
-  const sslCerts = await getOrCreateSSLCertificates();
-  if (sslCerts) {
-    try {
-      const httpsServer = https.createServer(sslCerts, app);
-      httpsServer.listen(HTTPS_PORT, '0.0.0.0', () => {
-        console.log(`[Security SSL] HTTPS Secure Server Running on https://localhost:${HTTPS_PORT}`);
-      });
-    } catch (sslErr) {
-      console.error('[Security SSL] HTTPS Server failed to start:', sslErr.message);
+    const sslCerts = await getOrCreateSSLCertificates();
+    if (sslCerts) {
+      try {
+        const httpsServer = https.createServer(sslCerts, app);
+        httpsServer.listen(HTTPS_PORT, '0.0.0.0', () => {
+          console.log(`[Security SSL] HTTPS Secure Server Running on https://localhost:${HTTPS_PORT}`);
+        });
+      } catch (sslErr) {
+        console.error('[Security SSL] HTTPS Server failed to start:', sslErr.message);
+      }
     }
   }
 }

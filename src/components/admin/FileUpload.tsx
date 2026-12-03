@@ -37,6 +37,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
     try {
       const response = await fetch('/api/upload', {
         method: 'POST',
+        credentials: 'include',
         body: formData,
       });
 
